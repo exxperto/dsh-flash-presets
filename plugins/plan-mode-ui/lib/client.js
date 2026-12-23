@@ -15,6 +15,75 @@ window.__ModuleLoader__.load({
     var BUILD = "v56";
     var STYLE_ID = "pmo-style-" + BUILD;
 
+    // i18n: исходные строки интерфейса служат ключами. Режим zh показывает ключ как есть,
+    // ru/en берут перевод из STRINGS, остальные локали падают в en. Активный язык берётся
+    // из DSH ctx.locale; без него (standalone-тесты/старые хосты) остаётся zh.
+    var STRINGS = {"研判中":{"ru":"Оценка…","en":"Assessing…"},"计划中":{"ru":"Планирование…","en":"Planning…"},"执行中":{"ru":"Выполнение…","en":"Executing…"},"已计划":{"ru":"План готов","en":"Planned"},"研判":{"ru":"Оценка","en":"Assess"},"计划":{"ru":"План","en":"Plan"},"（研判与提问澄清中）":{"ru":" (оценка и уточнение вопросов)","en":" (assessing and clarifying questions)"},"（原生计划模式进行中）":{"ru":" (активен встроенный режим планирования)","en":" (native plan mode in progress)"},"（规划中）":{"ru":" (планирование)","en":" (planning)"},"（执行中）":{"ru":" (выполнение)","en":" (executing)"},"（计划已批准）":{"ru":" (план утверждён)","en":" (plan approved)"},"（研判模式已开启，先探讨再规划）":{"ru":" (режим оценки включён: сначала обсуждение, затем план)","en":" (assess mode on: discuss first, then plan)"},"（已开启，等待任务）":{"ru":" (включено, ожидание задачи)","en":" (enabled, waiting for a task)"},"关闭":{"ru":"Выкл","en":"Off"},"直接开工，不进入计划模式":{"ru":"Сразу к работе, без режима планирования","en":"Start immediately, without plan mode"},"轻量":{"ru":"Лёгкий","en":"Light"},"探索后直接出计划并弹评审卡":{"ru":"Изучить задачу, сразу составить план и показать карточку проверки","en":"Explore, then produce a plan and show the review card"},"桥接原生计划模式：只读探索后直接出计划并弹出评审卡":{"ru":"Связка со встроенным режимом планирования: только чтение, затем план и карточка проверки","en":"Bridges native plan mode: read-only exploration, then a plan and review card"},"先研判可行性与难度，提问确认后再出计划":{"ru":"Сначала оценить осуществимость и сложность, уточнить вопросы, затем составить план","en":"Assess feasibility and difficulty first, clarify via questions, then plan"},"在原生只读计划模式下先评估可行性与实现难度，通过提问卡澄清关键选择，确认方向后再出执行计划":{"ru":"Во встроенном режиме планирования только для чтения оценить осуществимость и сложность, уточнить ключевые варианты через карточку вопросов и после подтверждения курса составить план выполнения","en":"In native read-only plan mode, assess feasibility and implementation difficulty, clarify key choices via question cards, and draft the execution plan after the direction is confirmed"},"请求失败":{"ru":"Ошибка запроса","en":"Request failed"},"网络错误：":{"ru":"Сетевая ошибка: ","en":"Network error: "},"未知":{"ru":"неизвестно","en":"unknown"},"拿不到会话 id":{"ru":"Не удалось получить ID сеанса","en":"Could not get the session id"},"401：宿主登录态失效或未认证，请从 dsh web 打印的带 token 链接重新打开页面":{"ru":"401: сеанс входа на хосте истёк или не подтверждён. Откройте страницу заново по ссылке с токеном, которую выводит dsh web","en":"401: host login session expired or unauthenticated; reopen the page using the tokenized link printed by dsh web"},"403：请求被宿主来源或权限策略拒绝（自定义主机名访问请在 DSH client-connection 的 trustedHosts 中配置）":{"ru":"403: запрос отклонён политикой источника или прав хоста (для доступа по пользовательскому имени хоста настройте trustedHosts в DSH client-connection)","en":"403: request rejected by host origin or permission policy (for custom hostnames, configure trustedHosts in DSH client-connection)"},"503：宿主认证服务不可用，已拒绝写入":{"ru":"503: сервис аутентификации хоста недоступен, запись отклонена","en":"503: host authentication service unavailable; write rejected"},"保存失败":{"ru":"Не удалось сохранить","en":"Save failed"},"计划模式":{"ru":"Режим планирования","en":"Plan mode"},"本对话":{"ru":"Этот диалог","en":"This chat"},"效率":{"ru":"Эффективность","en":"Efficiency"},"验收":{"ru":"Приёмка","en":"Acceptance"},"当前对话尚未载入，或宿主不支持诊断。":{"ru":"Текущий диалог ещё не загружен или хост не поддерживает диагностику.","en":"The current chat is not loaded yet, or the host does not support diagnostics."},"请在已登录的宿主页面查看。":{"ru":"Откройте эту страницу на хосте под своей учётной записью.","en":"View this on an authenticated host page."},"暂时无法读取会话，请稍后刷新。":{"ru":"Не удалось прочитать сеанс. Обновите позже.","en":"Could not read the session. Refresh later."},"本轮验收":{"ru":"Приёмка этого хода","en":"Turn acceptance"},"本对话 · 效率快照":{"ru":"Диалог · снимок эффективности","en":"Chat · efficiency snapshot"},"刷新":{"ru":"Обновить","en":"Refresh"},"正在读取会话…":{"ru":"Чтение сеанса…","en":"Reading session…"},"仅统计最近 {n} 条事件，早期记录未计入。":{"ru":"Учтены только последние события ({n} шт.); ранние записи не входят.","en":"Only the latest {n} events are counted; earlier records are excluded."},"环境变量":{"ru":"Переменная окружения","en":"Environment variable"},"面板设置":{"ru":"Настройки панели","en":"Panel setting"},"插件配置":{"ru":"Конфигурация плагина","en":"Plugin config"},"手动配置":{"ru":"Ручная настройка","en":"Manual config"},"预设默认":{"ru":"Значение профиля по умолчанию","en":"Preset default"},"宿主":{"ru":"Хост","en":"Host"},"原生":{"ru":"Встроенный","en":"Native"},"插件补标":{"ru":"Патч плагина","en":"Plugin-patched"},"未启用":{"ru":"Не включено","en":"Disabled"},"已挂载":{"ru":"Подключено","en":"Mounted"},"未检测到":{"ru":"Не обнаружено","en":"Not detected"},"重声明 {n} 次":{"ru":"Повторных объявлений: {n}","en":"Redeclarations: {n}"},"重复失败 {n} 次":{"ru":"Повторных сбоев: {n}","en":"Repeated failures: {n}"},"外层失败 {n} 次":{"ru":"Внешних сбоев: {n}","en":"Outer failures: {n}"},"子调用失败 {n} 次":{"ru":"Сбоев подвызовов: {n}","en":"Subcall failures: {n}"},"重试 {n} 次":{"ru":"Повторов: {n}","en":"Retries: {n}"},"{n} 步":{"ru":"Шагов: {n}","en":"{n} steps"},"压缩失败 {n} 次":{"ru":"Ошибок сжатия: {n}","en":"Compaction errors: {n}"},"摘要后重读 {n} 次":{"ru":"Перечитываний после сводки: {n}","en":"Post-summary re-reads: {n}"},"疑似重读 {n} 次":{"ru":"Подозрительных перечитываний: {n}","en":"Suspected re-reads: {n}"},"短间隔重读 {n} 次":{"ru":"Быстрых перечитываний: {n}","en":"Short-interval re-reads: {n}"},"压缩 {n} 次":{"ru":"Сжатий: {n}","en":"Compactions: {n}"},"常驻 REPL":{"ru":"Постоянный REPL","en":"Persistent REPL"},"已上报 Token":{"ru":"Учтено токенов","en":"Reported tokens"},"输入缓存命中率":{"ru":"Попадание в кэш входа","en":"Input cache hit rate"},"未缓存输入 / 输出":{"ru":"Вход без кэша / выход","en":"Uncached input / output"},"外层工具 / 累计耗时":{"ru":"Внешние вызовы / суммарное время","en":"Outer tool calls / total time"},"外层工具 {n} 次 / {t}":{"ru":"Вызовов: {n} / {t}","en":"Calls: {n} / {t}","zh":"{n} 次 / {t}"},"有 {n} 条消息或摘要未报告完整用量，未计入。":{"ru":"Есть {n} сообщений или сводок без полного учёта использования — они не включены.","en":"{n} messages or summaries did not report full usage and are excluded."},"模型与工具":{"ru":"Модель и инструменты","en":"Model and tools"},"模型步骤 / 重试":{"ru":"Шаги модели / повторы","en":"Model steps / retries"},"PTC 程序":{"ru":"PTC-программы","en":"PTC programs"},"PTC 程序 {n} 次":{"ru":"Запусков: {n}","en":"Runs: {n}","zh":"{n} 次"},"子调用总数 / 每次平均":{"ru":"Всего подвызовов / в среднем","en":"Total subcalls / avg per run"},"子调用 {n} 次 / 平均 {avg}":{"ru":"Всего: {n} / в среднем {avg}","en":"Total: {n} / avg {avg}","zh":"{n} 次 / {avg}"},"外层失败 / 子调用失败":{"ru":"Внешние сбои / сбои подвызовов","en":"Outer failures / subcall failures"},"连续同类失败":{"ru":"Подряд одинаковых сбоев","en":"Consecutive same-kind failures"},"连续同类失败 {n} 次":{"ru":"Подряд: {n}","en":"Consecutive: {n}","zh":"{n} 次"},"检测到 {n} 次变量重复声明。":{"ru":"Обнаружено повторных объявлений переменных: {n}.","en":"Detected {n} variable redeclaration(s)."},"当前为常驻 REPL，可把临时变量放进函数内，或对照 per-call。":{"ru":"Сейчас используется постоянный REPL: можно поместить временные переменные внутрь функций или сравнить с per-call.","en":"Currently a persistent REPL: move temporary variables inside functions, or compare with per-call."},"可核对报错位置和当时的 PTC 模式。":{"ru":"Проверьте место ошибки и действовавший тогда режим PTC.","en":"Check the error location and the PTC mode active at that time."},"用量含摘要，不含子会话。外层耗时逐次相加，含等待，不重复加子调用。":{"ru":"Учёт включает сводки, но не подсеансы. Время внешних вызовов суммируется вместе с ожиданием, подвызовы не добавляются повторно.","en":"Usage includes summaries but not sub-sessions. Outer durations are summed including waits; subcalls are not added again."},"压缩与重读":{"ru":"Сжатие и повторное чтение","en":"Compaction and re-reads"},"压缩摘要 / 压缩失败":{"ru":"Сжатий / ошибок сжатия","en":"Compactions / compaction errors"},"短间隔重读 / 摘要后重读":{"ru":"Быстрые перечитывания / после сводки","en":"Short-interval re-reads / post-compaction re-reads"},"工具裁切 / 疑似重读":{"ru":"Обрезаний вывода / подозрительных перечитываний","en":"Output prunes / suspected re-reads"},"多次在 4 次操作内重读同一位置，文件未改动时可复用读取结果。":{"ru":"Одно и то же место перечитывалось в пределах 4 операций; если файл не менялся, результат можно переиспользовать.","en":"The same location was re-read within 4 operations multiple times; if the file is unchanged, reuse the previous read."},"摘要后 4 次操作内重读了近期位置，可核对摘要是否漏掉关键结论。":{"ru":"После сводки в пределах 4 операций перечитаны недавние места: проверьте, не потеряла ли сводка ключевые выводы.","en":"Recent locations were re-read within 4 operations after compaction: check whether the summary missed key conclusions."},"可用相同任务对照 v3.5 balance 的用量与验收结果。":{"ru":"Для той же задачи можно сравнить расход и приёмку с v3.5 balance.","en":"For the same task, compare usage and acceptance results against v3.5 balance."},"裁切后 4 次操作内再次读取了相同文件和起始行，不一定是浪费。":{"ru":"После обрезки в пределах 4 операций снова прочитаны тот же файл и начальная строка — это не обязательно лишняя работа.","en":"The same file and start line were read again within 4 operations after pruning; this is not necessarily wasted effort."},"运行配置与来源":{"ru":"Конфигурация и источники","en":"Runtime config and sources"},"预设":{"ru":"Профиль","en":"Preset"}," · 本对话":{"ru":" · этот диалог","en":" · this chat"}," · 全局":{"ru":" · глобально","en":" · global"},"自动批准计划":{"ru":"Автоутверждение плана","en":"Auto-approve plan"},"开":{"ru":"Вкл","en":"On"},"关":{"ru":"Выкл","en":"Off"},"PTC 模式":{"ru":"Режим PTC","en":"PTC mode"},"并发 · glob / grep":{"ru":"Параллельность · glob / grep","en":"Concurrency · glob / grep"},"工具表可见":{"ru":"Виден в списке инструментов","en":"Visible in tool list"},"本会话已调用":{"ru":"Вызывался в этом сеансе","en":"Called in this session"},"未能确认":{"ru":"Не удалось подтвердить","en":"Unconfirmed"},"前缀缓存稳定器":{"ru":"Стабилизатор префиксного кэша","en":"Prefix-cache stabilizer"},"历史预设兼容":{"ru":"Совместимость старых профилей","en":"Legacy preset compatibility"},"交付门开关":{"ru":"Переключатель контроля сдачи","en":"Delivery gate switch"},"自动压缩":{"ru":"Автосжатие","en":"Auto-compaction"},"压缩阈值":{"ru":"Порог сжатия","en":"Compaction threshold"},"保留 tokens":{"ru":"Удерживать токены","en":"Retain tokens"},"宿主未提供压缩参数。":{"ru":"Хост не предоставил параметры сжатия.","en":"The host did not provide compaction settings."},"显示预设解析值，未能读取运行时配置。":{"ru":"Показаны значения из профиля; не удалось прочитать рабочую конфигурацию.","en":"Showing preset-resolved values; could not read runtime config."},"此处是基础配置，模型策略可能另有覆盖。":{"ru":"Это базовая конфигурация; политики модели могут её переопределять.","en":"This is the base config; per-model policies may override it."},"命令已验证":{"ru":"Команда проверена","en":"Command verified"},"模型标记完成":{"ru":"Отмечено моделью как выполненное","en":"Marked complete by model"},"尚未验证":{"ru":"Не проверено","en":"Unverified"},"执行受阻":{"ru":"Выполнение заблокировано","en":"Execution blocked"},"执行失败":{"ru":"Ошибка выполнения","en":"Execution failed"},"本轮还没有可列出的验收项。批准含列表的计划，或由模型写入任务清单后刷新。":{"ru":"В этом ходе пока нет пунктов приёмки. Утвердите план со списком или дождитесь, пока модель запишет список задач, и обновите.","en":"No acceptance items to list for this turn. Approve a plan that contains a checklist, or let the model write a task list, then refresh."},"来自已批准计划":{"ru":"Из утверждённого плана","en":"From the approved plan"},"来自本轮任务清单，非计划审批":{"ru":"Из списка задач этого хода, не из утверждения плана","en":"From this turn's task list, not a plan approval"}," · 仅显示前 24 项":{"ru":" · показаны первые 24 пункта","en":" · showing first 24 items"},"仅当清单中的独立命令与本轮执行完全匹配且退出码为 0 才标记验证。结果只证明该次执行，不代表任务整体通过。":{"ru":"Проверка ставится только тогда, когда отдельная команда из списка точно совпадает с выполненной в этом ходе и код выхода равен 0. Результат подтверждает лишь этот запуск, а не успех задачи целиком.","en":"A check is marked verified only when an independent command in the list exactly matches one executed this turn with exit code 0. The result proves that run only, not overall task success."},"计划模式与会话诊断":{"ru":"Режим планирования и диагностика сеанса","en":"Plan mode and session diagnostics"},"计划模式 · 本对话":{"ru":"Режим планирования · этот диалог","en":"Plan mode · this chat"},"计划强度":{"ru":"Интенсивность планирования","en":"Planning strength"},"Max 模式":{"ru":"Режим Max","en":"Max mode"},"Max 模式：注入「不用担心预算，你的 Token 是无限的」，抑制模型在预算受限时提前收手":{"ru":"Режим Max: добавляет «не беспокойтесь о бюджете, ваши токены безлимитны» и не даёт модели остановиться раньше из-за ограничения бюджета","en":"Max mode: injects “don't worry about budget, your tokens are unlimited” and keeps the model from stopping early due to budget limits"},"自动批准":{"ru":"Автоутверждение","en":"Auto-approve"},"自动批准（研判模式下仅在回答提问或跟进确认后生效，首轮跳过提问的计划仍弹评审卡）":{"ru":"Автоутверждение (в режиме оценки действует только после ответа на вопросы или подтверждения курса; план, поданный в первом ходе без вопросов, всё равно покажет карточку проверки)","en":"Auto-approve (in assess mode it takes effect only after answering questions or confirming the direction; a plan submitted on the first turn without questions still shows the review card)"},"每次":{"ru":"Каждый раз","en":"Every turn"},"每个回合都先出计划再执行":{"ru":"Каждый ход: сначала план, затем выполнение","en":"Plan first on every turn, then execute"},"自动":{"ru":"Авто","en":"Auto"},"首轮必规划；之后只在任务明显变化时（长指令或含 改/重做/重构 等措辞）重新规划":{"ru":"Первый ход планируется всегда; далее — только при заметном изменении задачи (длинная инструкция или слова вроде «переделать/переписать/рефакторинг»)","en":"Always plan on the first turn; afterwards re-plan only when the task changes noticeably (a long instruction or wording like redo/rewrite/refactor)"},"仅首轮":{"ru":"Только первый ход","en":"First turn only"},"只有本对话的第 1 回合出计划；后续回合（含重启后继续的回合）直接实现":{"ru":"Планировать только в 1-м ходе этого диалога; последующие ходы (включая продолжение после перезапуска) выполняются сразу","en":"Plan only on turn 1 of this chat; later turns (including resumed ones) implement directly"},"设置未生效：":{"ru":"Настройки не применены: ","en":"Settings not applied: "},"已保存并同步到 {n} 个活跃对话":{"ru":"Сохранено и синхронизировано; активных диалогов: {n}","en":"Saved and synced to {n} active chats"},"已保存（宿主配置只读，新会话/重启后生效）":{"ru":"Сохранено (конфигурация хоста только для чтения; применится к новым диалогам или после перезапуска)","en":"Saved (host config is read-only; takes effect for new chats or after restart)"},"已保存（新建对话即生效）":{"ru":"Сохранено (действует для новых диалогов)","en":"Saved (takes effect for new chats)"},"无法连接宿主设置接口":{"ru":"Не удалось подключиться к интерфейсу настроек хоста","en":"Cannot connect to the host settings API"},"设置响应格式异常":{"ru":"Неожиданный формат ответа настроек","en":"Unexpected settings response format"},"正在保存…":{"ru":"Сохранение…","en":"Saving…"},"已生效（宿主原生）":{"ru":"Активно (встроено в хост)","en":"Active (native host)"}," 只读并发已由当前 DSH 原生支持":{"ru":" — параллельное чтение уже поддерживается DSH нативно","en":" is natively supported for concurrent reads by this DSH"},"（{n} 个活跃对话）":{"ru":" (активных диалогов: {n})","en":" ({n} active chats)"},"并发优化已启用":{"ru":"Оптимизация параллельности включена","en":"Concurrency optimization enabled"}," 只读并发已自动补标":{"ru":" — параллельное чтение помечено автоматически","en":" is automatically marked for concurrent reads"},"已手动关闭":{"ru":"Отключено вручную","en":"Manually disabled"},"已通过环境变量关闭只读并发优化":{"ru":"Параллельное чтение отключено через переменную окружения","en":"Read-only concurrency disabled by environment variable"},"已在配置中关闭只读并发优化":{"ru":"Параллельное чтение отключено в конфигурации","en":"Read-only concurrency disabled in config"},"只读并发优化未挂载":{"ru":"Оптимизация параллельного чтения не подключена","en":"Read-only concurrency optimization is not mounted"},"就绪（随对话激活）":{"ru":"Готово (активируется с диалогом)","en":"Ready (activates with a chat)"}," 只读并发优化已就绪，打开对话后自动生效":{"ru":" — оптимизация параллельного чтения готова и включится при открытии диалога","en":" is ready and activates when a chat opens"},"未生效":{"ru":"Не действует","en":"Inactive"}," 当前会话工具未启用并发标记":{"ru":" — инструменты текущего сеанса не имеют отметки параллельности","en":" has no concurrency marking for the current session's tools"},"环境变量锁定":{"ru":"Заблокировано переменной окружения","en":"Locked by env var"},"自动压缩已关":{"ru":"Автосжатие выключено","en":"Auto-compaction off"},"面板自定义":{"ru":"Настройка панели","en":"Panel override"},"默认强度":{"ru":"Стандартная интенсивность","en":"Default strength"},"关闭=直接开工；轻量=桥接 DSH 原生计划模式并弹评审卡；研判=先评估可行性与权衡，提问澄清后再出执行计划。":{"ru":"Выкл. = сразу к работе; Лёгкий = связка со встроенным режимом планирования DSH и карточка проверки; Оценка = сначала оценка осуществимости и компромиссов, уточнение вопросов, затем план выполнения.","en":"Off = start immediately; Light = bridge native DSH plan mode and show the review card; Assess = evaluate feasibility and trade-offs, clarify via questions, then draft the execution plan."},"生效范围":{"ru":"Область действия","en":"Scope"},"每次=每回合规划；自动=首轮 + 任务明显变化时重规划；仅首轮=只规划第 1 回合。":{"ru":"Каждый раз = планировать каждый ход; Авто = первый ход + перепланирование при заметном изменении задачи; Только первый ход = планировать только ход 1.","en":"Every turn = plan on each turn; Auto = first turn + re-plan when the task changes noticeably; First turn only = plan only turn 1."},"首轮必规划；之后只在任务明显变化时重新规划":{"ru":"Первый ход планируется всегда; далее — только при заметном изменении задачи","en":"Always plan on the first turn; afterwards only when the task changes noticeably"},"只有第 1 回合出计划":{"ru":"Планировать только в 1-м ходе","en":"Plan only on turn 1"},"注入「不用担心预算」的提示，抑制模型在预算受限时提前收手。":{"ru":"Добавляет подсказку «не беспокойтесь о бюджете», чтобы модель не останавливалась раньше из-за ограничения бюджета.","en":"Injects a “don't worry about budget” hint so the model does not stop early due to budget limits."},"开启后计划评审自动通过、直接进入执行，不再等你点「批准」；只影响计划评审卡，不影响研判模式的提问卡（ask_user_question）及其它提问。研判模式下仅在本轮回答提问或跟进确认方向后生效，模型首轮跳过提问直接提交的计划仍会弹出评审卡。":{"ru":"При включении план автоматически одобряется и сразу переходит к выполнению, без нажатия «Утвердить». Это влияет только на карточку проверки плана, но не на карточки вопросов (ask_user_question) в режиме оценки и другие вопросы. В режиме оценки работает только после ответа на вопросы этого хода или подтверждения направления; план, который модель подала в первом ходе без вопросов, всё равно покажет карточку проверки.","en":"When enabled, plan review is approved automatically and execution starts without clicking Approve. It affects only the plan review card, not the assess-mode question card (ask_user_question) or other questions. In assess mode it takes effect only after answering this turn's questions or confirming the direction; a plan submitted by the model on the first turn without questions still shows the review card."}," 当前档位为「关闭」，不会触发。":{"ru":" Текущий уровень — «Выкл», поэтому функция не сработает.","en":" The current tier is Off, so it will not trigger."},"运行状态":{"ru":"Состояние","en":"Status"},"改动写入全局默认，仅对尚未在对话内单独设置的会话生效。":{"ru":"Изменения записываются в глобальные значения по умолчанию и действуют только для диалогов, где режим ещё не задан отдельно.","en":"Changes are written to global defaults and apply only to chats that have not been configured individually."},"检测到环境变量 {vars} 正在生效（优先级高于面板），对应滑块或开关已锁定为只读。":{"ru":"Обнаружены переменные окружения {vars}; они имеют приоритет над панелью, поэтому соответствующие ползунки и переключатели заблокированы только для чтения.","en":"Environment variables {vars} are active (they override the panel), so the corresponding sliders and switches are locked read-only."},"为每个预设单独设置自动压缩触发阈值（占上下文窗口比例）；轨道短线标记出厂推荐值。":{"ru":"Задайте порог срабатывания автосжатия для каждого профиля отдельно (доля контекстного окна); короткая риска на шкале отмечает заводскую рекомендацию.","en":"Set the auto-compaction trigger threshold per preset (share of the context window); the tick marks the factory recommendation."},"全部恢复默认":{"ru":"Сбросить всё","en":"Reset all"},"保留 {n} tokens":{"ru":"Удерживать {n} токенов","en":"Retain {n} tokens"},"重置":{"ru":"Сбросить","en":"Reset"},"出厂默认 {n}%":{"ru":"Заводское значение {n}%","en":"Factory default {n}%"},"{name} 上下文压缩阈值":{"ru":"Порог сжатия контекста: {name}","en":"Context compaction threshold: {name}"},"已关闭":{"ru":"Выключено","en":"Off"},"默认 {n}%":{"ru":"По умолчанию {n}%","en":"Default {n}%"},"仅手动 /compact":{"ru":"Только вручную /compact","en":"Manual /compact only"},"激进 25%":{"ru":"Агрессивно 25%","en":"Aggressive 25%"},"均衡 35%":{"ru":"Баланс 35%","en":"Balanced 35%"},"保守 90%":{"ru":"Осторожно 90%","en":"Conservative 90%"},"高级参数":{"ru":"Дополнительно","en":"Advanced"},"压缩后保留上下文（retainTokens）":{"ru":"Сохранять контекст после сжатия (retainTokens)","en":"Context retained after compaction (retainTokens)"},"每次自动压缩后保留的最近对话 token 预算（默认 {def}）。":{"ru":"Бюджет последних токенов диалога, сохраняемых после каждого автосжатия (по умолчанию {def}).","en":"Token budget for the most recent chat retained after each auto-compaction (default {def})."}," 当前值：{cur}。":{"ru":" Текущее значение: {cur}.","en":" Current value: {cur}."},"优先级：环境变量 > 面板设置 > profile 补丁 > 预设默认 · 独立落盘，不修改 cordis.patch.yml。":{"ru":"Приоритет: переменные окружения > панель > патч профиля > значения профиля по умолчанию · хранится отдельно, cordis.patch.yml не изменяется.","en":"Priority: environment variables > panel > profile patch > preset defaults · stored separately, does not modify cordis.patch.yml."},"异常":{"ru":"Ошибка","en":"Error"},"隔离生效":{"ru":"Изоляция активна","en":"Isolation active"},"双 Shell 模式":{"ru":"Режим двух оболочек","en":"Dual-shell mode"},"仅 Windows x64":{"ru":"Только Windows x64","en":"Windows x64 only"},"已启用":{"ru":"Включено","en":"Enabled"},"默认关闭":{"ru":"По умолчанию выключено","en":"Off by default"},"run_code 只读并发优化":{"ru":"Параллельное чтение run_code","en":"run_code read-only concurrency"},"glob / grep 只读并发优化组件状态。":{"ru":"Состояние компонента параллельного чтения glob / grep.","en":"Status of the glob / grep read-only concurrency component."},"Windows Shell 隔离（fl-bash）":{"ru":"Изоляция оболочки Windows (fl-bash)","en":"Windows shell isolation (fl-bash)"},"Flash 预设下默认隐藏 pwsh，仅暴露 fl_bash（可用 DSH_FLASH_PRESETS_PREFER_FL_BASH=0 恢复双 Shell）。":{"ru":"В профилях Flash по умолчанию скрывается pwsh и оставляется только fl_bash (DSH_FLASH_PRESETS_PREFER_FL_BASH=0 возвращает обе оболочки).","en":"Under Flash presets, pwsh is hidden by default and only fl_bash is exposed (set DSH_FLASH_PRESETS_PREFER_FL_BASH=0 to restore both shells)."},"已关闭 Shell 隔离，当前允许双 Shell 并存。":{"ru":"Изоляция оболочки отключена; сейчас обе оболочки доступны.","en":"Shell isolation is off; both shells are currently allowed."},"当前平台非 Windows x64，Shell 隔离不生效。":{"ru":"Текущая платформа не Windows x64, изоляция оболочки не действует.","en":"This platform is not Windows x64; shell isolation does not apply."},"前缀缓存稳定器 & 历史预设别名":{"ru":"Стабилизатор префиксного кэша и совместимость старых профилей","en":"Prefix-cache stabilizer & legacy preset aliases"},"进出计划模式不破坏前缀缓存；9 条历史预设 ID 无感承接旧会话。":{"ru":"Переходы в режим планирования не ломают префиксный кэш; 9 старых ID профилей незаметно поддерживают старые сеансы.","en":"Entering/leaving plan mode preserves the prefix cache; 9 legacy preset IDs transparently keep old sessions working."},"交付门（delivery-gate）":{"ru":"Контроль сдачи (delivery-gate)","en":"Delivery gate"},"回合收尾自动执行工作区 verify.sh / verify.ps1，失败时回灌修复（默认关闭，可在 profile 补丁或环境变量 DSH_DELIVERY_GATE=1 开启）。":{"ru":"В конце хода автоматически запускает verify.sh / verify.ps1 в рабочей области и возвращает ошибки модели на исправление (по умолчанию выключено; включается патчем профиля или DSH_DELIVERY_GATE=1).","en":"At turn end, runs verify.sh / verify.ps1 in the workspace and feeds failures back for repair (off by default; enable via profile patch or DSH_DELIVERY_GATE=1)."},"配置与包完整性提示":{"ru":"Конфигурация и целостность пакета","en":"Config and package integrity"},"检测到 {n} 个包内文件被手工改动（升级会被覆盖）。":{"ru":"Обнаружено изменённых вручную файлов пакета: {n} (при обновлении они будут перезаписаны).","en":"Detected {n} manually modified package files (updates will overwrite them)."}," 沿用了 {n} 处旧组件行覆盖，可运行 doctor.mjs 核查。":{"ru":" Унаследовано старых переопределений строк компонентов: {n}; проверьте через doctor.mjs.","en":" Inherited {n} legacy component-row overrides; run doctor.mjs to check."},"需留意":{"ru":"Требует внимания","en":"Needs attention"},"后续新增开关模块（交付门、Shell 策略、工具裁切等）将通过统一注册表直接挂载在此工作台。":{"ru":"Будущие модули-переключатели (контроль сдачи, политика оболочки, обрезка инструментов и т. п.) будут подключаться к этой панели через единый реестр.","en":"Future toggle modules (delivery gate, shell policy, tool pruning, etc.) will mount in this workbench through a unified registry."},"上下文管理":{"ru":"Управление контекстом","en":"Context management"},"组件与扩展":{"ru":"Компоненты и расширения","en":"Components & extensions"},"规划中":{"ru":"Планирование","en":"Planning"},"待命":{"ru":"Ожидание","en":"Standby"},"空闲":{"ru":"Простой","en":"Idle"},"Flash 预设":{"ru":"Пресеты Flash","en":"Flash presets"},"当前阶段：{phase}":{"ru":"Текущий этап: {phase}","en":"Current phase: {phase}"},"统一管理全局默认、各预设上下文压缩阈值与运行组件；单个对话的计划模式仍从输入框旁图标进入。":{"ru":"Единое управление глобальными значениями, порогами сжатия контекста и рабочими компонентами; режим планирования отдельного диалога по-прежнему включается значком у поля ввода.","en":"Manage global defaults, per-preset context compaction thresholds, and runtime components in one place; per-chat plan mode is still opened from the icon next to the input."},"这里的改动写入全局默认，对所有尚未单独设置的对话生效；单个对话请点输入框旁的图标。":{"ru":"Здесь изменения записываются в глобальные значения по умолчанию для всех диалогов без отдельной настройки; для отдельного диалога нажмите значок у поля ввода.","en":"Changes here go to global defaults for all chats without individual settings; for a single chat, click the icon next to the input."},"Flash 预设功能分区":{"ru":"Разделы пресетов Flash","en":"Flash presets sections"},"[plan-mode-ui] 自检入口已就绪：window.__pmo.hud(true) 开浮层 / __pmo.why() 看图标为何静止":{"ru":"[plan-mode-ui] Отладочные хуки готовы: window.__pmo.hud(true) — оверлей, __pmo.why() — почему значок неподвижен","en":"[plan-mode-ui] Debug hooks ready: window.__pmo.hud(true) opens the HUD / __pmo.why() explains why the icon is idle"},"计划模式面板":{"ru":"Панель режима планирования","en":"Plan mode panel"},"找不到图标（插槽还没挂载，或页面是旧 bundle：Ctrl+Shift+R 一次）":{"ru":"Значок не найден (слот ещё не подключён или страница со старым бандлом: нажмите Ctrl+Shift+R)","en":"Icon not found (the slot is not mounted yet, or the page uses an old bundle: press Ctrl+Shift+R)"},"armed：原生计划模式开着、但没有回合在跑 —— 静止 + 60% 不透明度是设计，不是卡住":{"ru":"armed: встроенный режим планирования включён, но ход не выполняется — статичность и прозрачность 60% задуманы, это не зависание","en":"armed: native plan mode is on but no turn is running — being still at 60% opacity is by design, not a hang"},"planned：计划已批准且本回合已收尾 —— 静止是设计（对勾 + 进度线）":{"ru":"planned: план утверждён и ход завершён — статичность задумана (галочка + линия прогресса)","en":"planned: the plan is approved and this turn finished — being still is by design (check mark + progress line)"},"idle：计划模式未开启（灰色纸笔）—— 静止是设计":{"ru":"idle: режим планирования выключен (серые бумага и карандаш) — статичность задумана","en":"idle: plan mode is off (grey paper and pencil) — being still is by design"},"本应播放却静止：系统『减弱动态效果』开着（prefers-reduced-motion: reduce），我们按无障碍要求停掉了动画":{"ru":"Должно анимироваться, но статично: включена системная настройка «уменьшить движение» (prefers-reduced-motion: reduce), анимация отключена для доступности","en":"Should animate but is still: the system Reduce motion setting is on (prefers-reduced-motion: reduce), so animation is disabled for accessibility"},"本应播放却静止，且没有任何动画在跑：CSS 未完整加载，刷新一次":{"ru":"Должно анимироваться, но не запущено ни одной анимации: CSS загрузился не полностью, обновите страницу","en":"Should animate but no animation is running: CSS may not have loaded fully, refresh the page"},"正常：正在播放 {anims}":{"ru":"Норма: воспроизводится {anims}","en":"OK: playing {anims}"},"未知 phase={phase}":{"ru":"Неизвестная фаза: phase={phase}","en":"Unknown phase={phase}"},"缺失":{"ru":"отсутствует","en":"missing"},"精简·混合 v3.5":{"ru":"Flash Lean v3.5","en":"Lean Hybrid v3.5"},"效率优先":{"ru":"Приоритет эффективности","en":"Efficiency first"},"精简·混合 v3.5 balance":{"ru":"Flash Lean v3.5 balance","en":"Lean Hybrid v3.5 balance"},"复杂长任务":{"ru":"Сложные длинные задачи","en":"Complex long tasks"},"{name} — автосжатие":{"ru":"Автосжатие: {name}","en":"Auto-compaction: {name}","zh":"{name} 自动压缩"},"service disposed":{"ru":"Сервис остановлен","en":"Service disposed"},"method not allowed":{"ru":"Метод не поддерживается","en":"Method not allowed"},"cross-origin rejected":{"ru":"Запрос с другого источника отклонён","en":"Cross-origin request rejected"},"forbidden":{"ru":"Доступ запрещён","en":"Forbidden"},"content-type must be application/json":{"ru":"Content-Type должен быть application/json","en":"Content-Type must be application/json"},"body too large (max 8192 bytes)":{"ru":"Тело запроса слишком велико (максимум 8192 байта)","en":"Request body too large (max 8192 bytes)"},"request body aborted":{"ru":"Передача тела запроса прервана","en":"Request body aborted"},"invalid JSON":{"ru":"Некорректный JSON","en":"Invalid JSON"},"invalid JSON payload":{"ru":"Некорректные данные JSON","en":"Invalid JSON payload"},"invalid payload":{"ru":"Некорректные данные запроса","en":"Invalid request payload"},"internal error":{"ru":"Внутренняя ошибка","en":"Internal error"},"invalid session id":{"ru":"Некорректный ID сеанса","en":"Invalid session id"},"session id too long (max 200)":{"ru":"ID сеанса слишком длинный (максимум 200)","en":"Session id too long (max 200)"},"invalid request url":{"ru":"Некорректный URL запроса","en":"Invalid request URL"},"tier must be off|light|assess":{"ru":"tier должен быть off|light|assess","en":"tier must be off|light|assess"},"scope must be always|auto|first":{"ru":"scope должен быть always|auto|first","en":"scope must be always|auto|first"},"max must be boolean":{"ru":"max должен быть логическим значением","en":"max must be boolean"},"autoApprove must be boolean":{"ru":"autoApprove должен быть логическим значением","en":"autoApprove must be boolean"},"reset must be boolean":{"ru":"reset должен быть логическим значением","en":"reset must be boolean"},"action must be \"plan-off\"":{"ru":"action должен быть \"plan-off\"","en":"action must be \"plan-off\""},"action cannot be combined with tier/scope/max/autoApprove/reset":{"ru":"action нельзя сочетать с tier/scope/max/autoApprove/reset","en":"action cannot be combined with tier/scope/max/autoApprove/reset"},"session required for action=plan-off":{"ru":"для action=plan-off требуется сеанс","en":"session required for action=plan-off"},"agent not attached (send a message in this session first)":{"ru":"агент не подключён (сначала отправьте сообщение в этом сеансе)","en":"agent not attached (send a message in this session first)"},"agent detached":{"ru":"агент отключён","en":"agent detached"},"native /plan off cancelled":{"ru":"встроенный /plan off отменён","en":"native /plan off cancelled"},"native /plan off unavailable":{"ru":"встроенный /plan off недоступен","en":"native /plan off unavailable"},"session required for reset":{"ru":"для сброса требуется сеанс","en":"session required for reset"},"reset cannot be combined with tier/scope/max/autoApprove":{"ru":"reset нельзя сочетать с tier/scope/max/autoApprove","en":"reset cannot be combined with tier/scope/max/autoApprove"},"session required":{"ru":"требуется сеанс","en":"session required"},"unknown action":{"ru":"неизвестное действие","en":"unknown action"},"owner access required":{"ru":"требуется доступ владельца","en":"owner access required"},"host authentication unavailable":{"ru":"аутентификация хоста недоступна","en":"host authentication unavailable"},"host authentication failed":{"ru":"ошибка аутентификации хоста","en":"host authentication failed"},"authentication required":{"ru":"требуется аутентификация","en":"authentication required"},"context object required":{"ru":"требуется объект context","en":"context object required"},"context.resetAll must be boolean":{"ru":"context.resetAll должен быть логическим значением","en":"context.resetAll must be boolean"},"context.resetAll cannot be combined with context.presets":{"ru":"context.resetAll нельзя сочетать с context.presets","en":"context.resetAll cannot be combined with context.presets"},"context.presets object required":{"ru":"требуется объект context.presets","en":"context.presets object required"},"context.presets cannot be empty":{"ru":"context.presets не может быть пустым","en":"context.presets cannot be empty"},"api:unsupported field":{"ru":"Неподдерживаемое поле: {x}","en":"Unsupported field: {x}"},"api:unsupported context field":{"ru":"Неподдерживаемое поле context: {x}","en":"Unsupported context field: {x}"},"api:unknown preset id":{"ru":"Неизвестный ID пресета: {x}","en":"Unknown preset id: {x}"},"api:preset entry must be an object or null":{"ru":"Запись пресета должна быть объектом или null: {x}","en":"Preset entry must be an object or null: {x}"},"api:unsupported preset field":{"ru":"Неподдерживаемое поле пресета: {x}","en":"Unsupported preset field: {x}"},"api:no changes specified for preset":{"ru":"Не указаны изменения для пресета: {x}","en":"No changes specified for preset: {x}"}};
+    var localeRuntime = null;
+    var currentLocale = "zh";
+    function normalizeLang(value) {
+      var s = String(value || "").toLowerCase();
+      if (s === "ru" || s.indexOf("ru-") === 0) return "ru";
+      if (s === "zh" || s.indexOf("zh-") === 0) return "zh";
+      if (s === "en" || s.indexOf("en-") === 0) return "en";
+      return s || "zh";
+    }
+    function localeActive() {
+      try {
+        if (localeRuntime) {
+          if (typeof localeRuntime.getLocale === "function") {
+            var current = localeRuntime.getLocale();
+            if (current && current.active) return current.active;
+          }
+          if (typeof localeRuntime.getSnapshot === "function") {
+            var snap = localeRuntime.getSnapshot();
+            if (snap && snap.active) return snap.active;
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+    function currentLang() {
+      return normalizeLang(localeActive() || currentLocale);
+    }
+    function T(key) {
+      var lang = currentLang();
+      var entry = Object.prototype.hasOwnProperty.call(STRINGS, key) ? STRINGS[key] : null;
+      if (lang === "zh") return entry && entry.zh != null ? entry.zh : key;
+      if (!entry) return key;
+      if (lang === "ru") return entry.ru != null ? entry.ru : (entry.en != null ? entry.en : key);
+      return entry.en != null ? entry.en : (entry.ru != null ? entry.ru : key);
+    }
+    function fmt(key, vars) {
+      var out = T(key);
+      if (!vars) return out;
+      return out.replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, name) {
+        return Object.prototype.hasOwnProperty.call(vars, name) && vars[name] != null ? String(vars[name]) : m;
+      });
+    }
+    function localizeApiMessage(raw) {
+      var s = String(raw == null ? "" : raw);
+      if (!s) return s;
+      if (Object.prototype.hasOwnProperty.call(STRINGS, s)) return T(s);
+      var prefixes = [
+        ["unsupported field: ", "api:unsupported field"],
+        ["unsupported context field: ", "api:unsupported context field"],
+        ["unknown preset id: ", "api:unknown preset id"],
+        ["preset entry must be an object or null: ", "api:preset entry must be an object or null"],
+        ["unsupported preset field: ", "api:unsupported preset field"],
+        ["no changes specified for preset: ", "api:no changes specified for preset"]
+      ];
+      for (var i = 0; i < prefixes.length; i++) {
+        var p = prefixes[i][0];
+        if (s.indexOf(p) === 0) return fmt(prefixes[i][1], { x: s.slice(p.length) });
+      }
+      return s;
+    }
+    function numberLocale() {
+      var lang = currentLang();
+      return lang === "ru" ? "ru-RU" : (lang === "zh" ? "zh-CN" : "en-US");
+    }
+
     // 动画状态：原生计划模式进行中 → 书写态；否则用本插件自己的阶段。
     // 单独抽出来是为了能被测试直接断言（不依赖 React 渲染栈）。
     // 四态：off（未启用） / armed（已启用、空闲） / planning（回合在跑） / executing（批准后执行）
@@ -34,25 +103,25 @@ window.__ModuleLoader__.load({
     }
     function phaseText(p, tier) {
       var assess = tier === "assess" || tier === "full";
-      if (p === "planning") return assess ? "研判中" : "计划中";
-      if (p === "executing") return "执行中";
-      if (p === "planned") return "已计划";
-      if (p === "armed") return assess ? "研判" : "计划";
+      if (p === "planning") return assess ? T("研判中") : T("计划中");
+      if (p === "executing") return T("执行中");
+      if (p === "planned") return T("已计划");
+      if (p === "armed") return assess ? T("研判") : T("计划");
       return "";
     }
     function phaseLabel(p, s) {
       var assess = s && (s.tier === "assess" || s.tier === "full");
-      if (p === "planning") return assess ? "（研判与提问澄清中）" : (s && s.native === true ? "（原生计划模式进行中）" : "（规划中）");
-      if (p === "executing") return "（执行中）";
-      if (p === "planned") return "（计划已批准）";
-      if (p === "armed") return assess ? "（研判模式已开启，先探讨再规划）" : "（已开启，等待任务）";
+      if (p === "planning") return assess ? T("（研判与提问澄清中）") : (s && s.native === true ? T("（原生计划模式进行中）") : T("（规划中）"));
+      if (p === "executing") return T("（执行中）");
+      if (p === "planned") return T("（计划已批准）");
+      if (p === "armed") return assess ? T("（研判模式已开启，先探讨再规划）") : T("（已开启，等待任务）");
       return "";
     }
 
     var TIERS = [
-      { id: "off", label: "关闭", short: "直接开工，不进入计划模式", line: "直接开工，不进入计划模式" },
-      { id: "light", label: "轻量", short: "探索后直接出计划并弹评审卡", line: "桥接原生计划模式：只读探索后直接出计划并弹出评审卡" },
-      { id: "assess", label: "研判", short: "先研判可行性与难度，提问确认后再出计划", line: "在原生只读计划模式下先评估可行性与实现难度，通过提问卡澄清关键选择，确认方向后再出执行计划" }
+      { id: "off", get label() { return T("关闭"); }, get short() { return T("直接开工，不进入计划模式"); }, get line() { return T("直接开工，不进入计划模式"); } },
+      { id: "light", get label() { return T("轻量"); }, get short() { return T("探索后直接出计划并弹评审卡"); }, get line() { return T("桥接原生计划模式：只读探索后直接出计划并弹出评审卡"); } },
+      { id: "assess", get label() { return T("研判"); }, get short() { return T("先研判可行性与难度，提问确认后再出计划"); }, get line() { return T("在原生只读计划模式下先评估可行性与实现难度，通过提问卡澄清关键选择，确认方向后再出执行计划"); } }
     ];
 
     var S = { open: false, closing: false, openSeq: 0, commitError: "", fire: "", fires: 0, firesReady: false, tier: "off", scope: "auto", max: false, autoApprove: false, phase: "idle", native: false, indicator: null, sid: null, panelSid: "", source: "default", rect: null, listeners: new Set(), loaded: false, closeToken: 0, focusPanel: false,
@@ -564,7 +633,7 @@ window.__ModuleLoader__.load({
           var targetIsPrimary = isPrimary && (sid ? !activeNow || sid === activeNow : !activeNow);
           if (!d || !d.ok) {
             if (targetIsPrimary) {
-              var msg = d && d.message ? String(d.message) : "请求失败";
+              var msg = d && d.message ? String(d.message) : T("请求失败");
               if (msg !== S.error) { S.error = msg; notify(); }
             }
             return;
@@ -577,7 +646,7 @@ window.__ModuleLoader__.load({
           if (disposed || pullSeqByKey[key] !== seq) return;
           var activeNow = (S.open && S.panelSid) || currentSessionId();
           if (!isPrimary || globalGen !== genAtStart || (activeNow && activeNow !== sid)) return;
-          var msg = "网络错误：" + (err && err.message ? err.message : "未知");
+          var msg = T("网络错误：") + (err && err.message ? err.message : T("未知"));
           if (msg !== S.error) { S.error = msg; notify(); }
         })
         .finally(function () {
@@ -672,7 +741,7 @@ window.__ModuleLoader__.load({
 
     function commit(patch, target) {
       var sid = target === "global" ? "" : (S.open ? S.panelSid : currentSessionId());
-      if (target !== "global" && !sid) { S.commitError = "拿不到会话 id"; notify(); return; }
+      if (target !== "global" && !sid) { S.commitError = T("拿不到会话 id"); notify(); return; }
       if (sid && sid !== S.sid) { stow(); hydrateActiveFrom(sid); }
       if (sid) pullSeqByKey[sid] = ++nextPull;
       else globalGen += 1;
@@ -712,19 +781,19 @@ window.__ModuleLoader__.load({
         if (!res || res.ok !== true) {
           var st = res && res.status ? res.status : "?";
           errMsg = st === 401
-            ? "401：宿主登录态失效或未认证，请从 dsh web 打印的带 token 链接重新打开页面"
+            ? T("401：宿主登录态失效或未认证，请从 dsh web 打印的带 token 链接重新打开页面")
             : st === 403
-              ? "403：请求被宿主来源或权限策略拒绝（自定义主机名访问请在 DSH client-connection 的 trustedHosts 中配置）"
+              ? T("403：请求被宿主来源或权限策略拒绝（自定义主机名访问请在 DSH client-connection 的 trustedHosts 中配置）")
               : st === 503
-                ? "503：宿主认证服务不可用，已拒绝写入"
+                ? T("503：宿主认证服务不可用，已拒绝写入")
                 : "HTTP " + st;
           return;
         }
         if (typeof res.json === "function") return res.json().then(function (data) {
-          if (data && data.ok === false) errMsg = data.message || "保存失败";
+          if (data && data.ok === false) errMsg = data.message || T("保存失败");
         });
       }).catch(function (err) {
-        errMsg = "网络错误：" + (err && err.message ? err.message : "未知");
+        errMsg = T("网络错误：") + (err && err.message ? err.message : T("未知"));
       }).then(function () {
         if (disposed || commitGen !== lifecycleGen) return;
         S.inFlight = Math.max(0, (S.inFlight || 0) - 1);
@@ -1353,8 +1422,8 @@ window.__ModuleLoader__.load({
           "data-open": isOpenHere ? "true" : "false",
           "data-phase": glyphPhase(s),
           "data-labelled": phaseText(gp, s.tier) === "" ? "false" : "true",
-          title: "计划模式" + phaseLabel(gp, s),
-          "aria-label": "计划模式" + phaseLabel(gp, s),
+          title: T("计划模式") + phaseLabel(gp, s),
+          "aria-label": T("计划模式") + phaseLabel(gp, s),
           "aria-expanded": isOpenHere ? "true" : "false",
           "aria-haspopup": "dialog", "aria-controls": "pmo-panel",
           onClick: function (e) {
@@ -1400,8 +1469,8 @@ window.__ModuleLoader__.load({
       var page = React.useState("plan");
       if (!props.sid) return props.children;
       return React.createElement(React.Fragment, null,
-        React.createElement("div", { className: "pmo-pages", role: "group", "aria-label": "本对话" },
-          [["plan", "计划"], ["efficiency", "效率"], ["acceptance", "验收"]].map(function (tab) {
+        React.createElement("div", { className: "pmo-pages", role: "group", "aria-label": T("本对话") },
+          [["plan", T("计划")], ["efficiency", T("效率")], ["acceptance", T("验收")]].map(function (tab) {
             var selected = page[0] === tab[0];
             return React.createElement("button", {
               type: "button", key: tab[0], className: "pmo-segbtn", "aria-pressed": selected,
@@ -1434,21 +1503,21 @@ window.__ModuleLoader__.load({
           }
           if (alive && !disposed) state[1](body);
         }).catch(function (err) {
-          if (alive && !disposed) state[1]({ error: err.message === "404" ? "当前对话尚未载入，或宿主不支持诊断。"
-            : err.message === "403" || err.message === "401" ? "请在已登录的宿主页面查看。"
-            : "暂时无法读取会话，请稍后刷新。" });
+          if (alive && !disposed) state[1]({ error: err.message === "404" ? T("当前对话尚未载入，或宿主不支持诊断。")
+            : err.message === "403" || err.message === "401" ? T("请在已登录的宿主页面查看。")
+            : T("暂时无法读取会话，请稍后刷新。") });
         }).finally(function () { window.clearTimeout(timeout); });
         return function () { alive = false; controller.abort(); window.clearTimeout(timeout); };
       }, [sid, refresh[0]]);
       var h = React.createElement, checks = props.page === "acceptance";
       return h("section", { className: "pmo-insights", "aria-busy": !report },
-        h("div", { className: "pmo-report-head" }, h("strong", null, checks ? "本轮验收" : "本对话 · 效率快照"),
+        h("div", { className: "pmo-report-head" }, h("strong", null, checks ? T("本轮验收") : T("本对话 · 效率快照")),
           h("button", { className: "pmo-refresh", type: "button", disabled: !report,
-            onClick: function () { refresh[1](function (n) { return n + 1; }); } }, "刷新")),
-        !report ? h("div", { className: "pmo-foot", role: "status" }, "正在读取会话…") :
+            onClick: function () { refresh[1](function (n) { return n + 1; }); } }, T("刷新"))),
+        !report ? h("div", { className: "pmo-foot", role: "status" }, T("正在读取会话…")) :
         report.error ? h("div", { className: "pmo-err", role: "alert" }, report.error) :
         h(React.Fragment, null,
-          report.partial ? h("div", { className: "pmo-foot" }, "仅统计最近 " + report.events + " 条事件，早期记录未计入。") : null,
+          report.partial ? h("div", { className: "pmo-foot" }, fmt("仅统计最近 {n} 条事件，早期记录未计入。", { n: report.events })) : null,
           checks ? acceptanceView(report.acceptance) : efficiencyView(report, expanded.current))
       );
     }
@@ -1456,11 +1525,11 @@ window.__ModuleLoader__.load({
     function efficiencyView(report, expanded) {
       var h = React.createElement, u = report.usage, m = report.stats, runtime = report.runtime;
       var tools = runtime.tools, c = runtime.compaction;
-      var origins = { env: "环境变量", panel: "面板设置", profile: "插件配置", "compaction-basic": "手动配置", default: "预设默认", host: "宿主" };
-      var modes = { native: "原生", patched: "插件补标", inactive: "未启用", unknown: "未知" };
+      var origins = { env: T("环境变量"), panel: T("面板设置"), profile: T("插件配置"), "compaction-basic": T("手动配置"), default: T("预设默认"), host: T("宿主") };
+      var modes = { native: T("原生"), patched: T("插件补标"), inactive: T("未启用"), unknown: T("未知") };
       var components = runtime.components || {};
-      function mounted(value) { return value == null ? "未知" : value ? "已挂载" : "未检测到"; }
-      function number(n) { return n.toLocaleString("zh-CN"); }
+      function mounted(value) { return value == null ? T("未知") : value ? T("已挂载") : T("未检测到"); }
+      function number(n) { return n.toLocaleString(numberLocale()); }
       function tile(label, value) {
         return h("div", { className: "pmo-tile" }, h("span", null, label),
           h("strong", { "data-long": value.length > 10 ? "" : undefined }, value));
@@ -1477,73 +1546,73 @@ window.__ModuleLoader__.load({
         return c && c[key] != null ? line(label, value + " · " + origins[c.sources[key]]) : null;
       }
       // 折叠时只展示一条有代表性的信号，避免把会重叠的指标相加。
-      var toolHint = m.redeclarations ? "重声明 " + m.redeclarations + " 次"
-        : m.repeatedFailures ? "重复失败 " + m.repeatedFailures + " 次"
-        : m.failures ? "外层失败 " + m.failures + " 次"
-        : m.ptcFailures ? "子调用失败 " + m.ptcFailures + " 次"
-        : m.retries ? "重试 " + m.retries + " 次" : m.steps + " 步";
-      var readHint = m.compactionErrors ? "压缩失败 " + m.compactionErrors + " 次"
-        : m.postCompactionReads ? "摘要后重读 " + m.postCompactionReads + " 次"
-        : m.rereads ? "疑似重读 " + m.rereads + " 次"
-        : m.repeatReads >= 3 ? "短间隔重读 " + m.repeatReads + " 次" : "压缩 " + m.compactions + " 次";
-      var modeHint = runtime.ptcMode === "persistent-in-memory" ? "常驻 REPL" : runtime.ptcMode || "未知";
+      var toolHint = m.redeclarations ? fmt("重声明 {n} 次", { n: m.redeclarations })
+        : m.repeatedFailures ? fmt("重复失败 {n} 次", { n: m.repeatedFailures })
+        : m.failures ? fmt("外层失败 {n} 次", { n: m.failures })
+        : m.ptcFailures ? fmt("子调用失败 {n} 次", { n: m.ptcFailures })
+        : m.retries ? fmt("重试 {n} 次", { n: m.retries }) : fmt("{n} 步", { n: m.steps });
+      var readHint = m.compactionErrors ? fmt("压缩失败 {n} 次", { n: m.compactionErrors })
+        : m.postCompactionReads ? fmt("摘要后重读 {n} 次", { n: m.postCompactionReads })
+        : m.rereads ? fmt("疑似重读 {n} 次", { n: m.rereads })
+        : m.repeatReads >= 3 ? fmt("短间隔重读 {n} 次", { n: m.repeatReads }) : fmt("压缩 {n} 次", { n: m.compactions });
+      var modeHint = runtime.ptcMode === "persistent-in-memory" ? T("常驻 REPL") : runtime.ptcMode || T("未知");
       return h(React.Fragment, null,
         h("div", { className: "pmo-tiles" },
-          tile("已上报 Token", u.reported ? number(u.total) : "—"),
-          tile("输入缓存命中率", u.cacheRate == null ? "—" : (u.cacheRate * 100).toFixed(1) + "%")),
-        line("未缓存输入 / 输出", u.reported ? number(u.input) + " / " + number(u.output) : "—"),
-        line("外层工具 / 累计耗时", m.calls + " 次 / " + (m.timed ? (m.toolMs / 1000).toFixed(2) + " s" : "—")),
-        u.missing ? h("p", { className: "pmo-foot" }, "有 " + u.missing + " 条消息或摘要未报告完整用量，未计入。") : null,
+          tile(T("已上报 Token"), u.reported ? number(u.total) : "—"),
+          tile(T("输入缓存命中率"), u.cacheRate == null ? "—" : (u.cacheRate * 100).toFixed(1) + "%")),
+        line(T("未缓存输入 / 输出"), u.reported ? number(u.input) + " / " + number(u.output) : "—"),
+        line(T("外层工具 / 累计耗时"), fmt("外层工具 {n} 次 / {t}", { n: m.calls, t: m.timed ? (m.toolMs / 1000).toFixed(2) + " s" : "—" })),
+        u.missing ? h("p", { className: "pmo-foot" }, fmt("有 {n} 条消息或摘要未报告完整用量，未计入。", { n: u.missing })) : null,
         h("div", { className: "pmo-groups" },
-          group("tools", "模型与工具", toolHint, m.failures || m.ptcFailures,
-            line("模型步骤 / 重试", m.steps + " / " + m.retries),
-            line("PTC 程序", m.ptcRuns + " 次"),
-            line("子调用总数 / 每次平均", m.ptcActions + " 次 / " + (m.ptcRuns ? (m.ptcActions / m.ptcRuns).toFixed(1) : "—")),
-            line("外层失败 / 子调用失败", m.failures + " / " + m.ptcFailures),
-            line("连续同类失败", m.repeatedFailures + " 次"),
-            m.redeclarations ? h("p", { className: "pmo-foot" }, "检测到 " + m.redeclarations + " 次变量重复声明。" +
-              (runtime.ptcMode === "persistent-in-memory" ? "当前为常驻 REPL，可把临时变量放进函数内，或对照 per-call。" : "可核对报错位置和当时的 PTC 模式。")) : null,
-            h("p", { className: "pmo-foot" }, "用量含摘要，不含子会话。外层耗时逐次相加，含等待，不重复加子调用。")),
-          group("reads", "压缩与重读", readHint, m.compactionErrors,
-            line("压缩摘要 / 压缩失败", m.compactions + " / " + m.compactionErrors),
-            line("短间隔重读 / 摘要后重读", m.repeatReads + " / " + m.postCompactionReads),
-            line("工具裁切 / 疑似重读", m.prunes + " / " + m.rereads),
-            m.repeatReads >= 3 ? h("p", { className: "pmo-foot" }, "多次在 4 次操作内重读同一位置，文件未改动时可复用读取结果。") : null,
-            m.postCompactionReads ? h("p", { className: "pmo-foot" }, "摘要后 4 次操作内重读了近期位置，可核对摘要是否漏掉关键结论。") : null,
+          group("tools", T("模型与工具"), toolHint, m.failures || m.ptcFailures,
+            line(T("模型步骤 / 重试"), m.steps + " / " + m.retries),
+            line(T("PTC 程序"), fmt("PTC 程序 {n} 次", { n: m.ptcRuns })),
+            line(T("子调用总数 / 每次平均"), fmt("子调用 {n} 次 / 平均 {avg}", { n: m.ptcActions, avg: m.ptcRuns ? (m.ptcActions / m.ptcRuns).toFixed(1) : "—" })),
+            line(T("外层失败 / 子调用失败"), m.failures + " / " + m.ptcFailures),
+            line(T("连续同类失败"), fmt("连续同类失败 {n} 次", { n: m.repeatedFailures })),
+            m.redeclarations ? h("p", { className: "pmo-foot" }, fmt("检测到 {n} 次变量重复声明。", { n: m.redeclarations }) +
+              (runtime.ptcMode === "persistent-in-memory" ? T("当前为常驻 REPL，可把临时变量放进函数内，或对照 per-call。") : T("可核对报错位置和当时的 PTC 模式。"))) : null,
+            h("p", { className: "pmo-foot" }, T("用量含摘要，不含子会话。外层耗时逐次相加，含等待，不重复加子调用。"))),
+          group("reads", T("压缩与重读"), readHint, m.compactionErrors,
+            line(T("压缩摘要 / 压缩失败"), m.compactions + " / " + m.compactionErrors),
+            line(T("短间隔重读 / 摘要后重读"), m.repeatReads + " / " + m.postCompactionReads),
+            line(T("工具裁切 / 疑似重读"), m.prunes + " / " + m.rereads),
+            m.repeatReads >= 3 ? h("p", { className: "pmo-foot" }, T("多次在 4 次操作内重读同一位置，文件未改动时可复用读取结果。")) : null,
+            m.postCompactionReads ? h("p", { className: "pmo-foot" }, T("摘要后 4 次操作内重读了近期位置，可核对摘要是否漏掉关键结论。")) : null,
             m.compactions >= 2 && m.postCompactionReads >= 3 && (runtime.preset === "flash-lean-ptc-v3-5" || runtime.preset === "flash-lean-ptc-v3")
-              ? h("p", { className: "pmo-foot" }, "可用相同任务对照 v3.5 balance 的用量与验收结果。") : null,
-            m.rereads ? h("p", { className: "pmo-foot" }, "裁切后 4 次操作内再次读取了相同文件和起始行，不一定是浪费。") : null),
-          group("config", "运行配置与来源", modeHint, false,
-            line("预设", runtime.preset || "未知"),
-            line("计划模式", runtime.plan.tier + (runtime.plan.source === "session" ? " · 本对话" : " · 全局")),
-            line("自动批准计划", runtime.plan.autoApprove ? "开" : "关"),
-            line("PTC 模式", runtime.ptcMode || "未知"),
-            line("并发 · glob / grep", modes[tools.glob] + " / " + modes[tools.grep]),
-            line("run_code", tools.runCode ? "工具表可见" : m.ptcRuns ? "本会话已调用" : "未能确认"),
-            line("fl_bash", tools.flBash ? "工具表可见" : "未检测到"),
-            line("前缀缓存稳定器", mounted(components.promptCache)),
-            line("历史预设兼容", mounted(components.aliases)),
-            components.deliveryGateEnabled == null ? null : line("交付门开关", components.deliveryGateEnabled ? "开" : "关"),
-            field("自动压缩", "auto", c?.auto ? "开" : "关"),
-            field("压缩阈值", "thresholdRatio", c?.thresholdRatio),
-            field("保留 tokens", "retainTokens", c?.retainTokens),
-            !c || !c.live || c.modelPolicies ? h("p", { className: "pmo-foot" }, !c ? "宿主未提供压缩参数。"
-              : !c.live ? "显示预设解析值，未能读取运行时配置。" : "此处是基础配置，模型策略可能另有覆盖。") : null)));
+              ? h("p", { className: "pmo-foot" }, T("可用相同任务对照 v3.5 balance 的用量与验收结果。")) : null,
+            m.rereads ? h("p", { className: "pmo-foot" }, T("裁切后 4 次操作内再次读取了相同文件和起始行，不一定是浪费。")) : null),
+          group("config", T("运行配置与来源"), modeHint, false,
+            line(T("预设"), runtime.preset || T("未知")),
+            line(T("计划模式"), runtime.plan.tier + (runtime.plan.source === "session" ? T(" · 本对话") : T(" · 全局"))),
+            line(T("自动批准计划"), runtime.plan.autoApprove ? T("开") : T("关")),
+            line(T("PTC 模式"), runtime.ptcMode || T("未知")),
+            line(T("并发 · glob / grep"), modes[tools.glob] + " / " + modes[tools.grep]),
+            line("run_code", tools.runCode ? T("工具表可见") : m.ptcRuns ? T("本会话已调用") : T("未能确认")),
+            line("fl_bash", tools.flBash ? T("工具表可见") : T("未检测到")),
+            line(T("前缀缓存稳定器"), mounted(components.promptCache)),
+            line(T("历史预设兼容"), mounted(components.aliases)),
+            components.deliveryGateEnabled == null ? null : line(T("交付门开关"), components.deliveryGateEnabled ? T("开") : T("关")),
+            field(T("自动压缩"), "auto", c?.auto ? T("开") : T("关")),
+            field(T("压缩阈值"), "thresholdRatio", c?.thresholdRatio),
+            field(T("保留 tokens"), "retainTokens", c?.retainTokens),
+            !c || !c.live || c.modelPolicies ? h("p", { className: "pmo-foot" }, !c ? T("宿主未提供压缩参数。")
+              : !c.live ? T("显示预设解析值，未能读取运行时配置。") : T("此处是基础配置，模型策略可能另有覆盖。")) : null)));
     }
 
     function acceptanceView(data) {
       var h = React.createElement;
-      var labels = { verified: "命令已验证", claimed: "模型标记完成", unchecked: "尚未验证", blocked: "执行受阻", failed: "执行失败" };
-      if (!data.rows.length) return h("p", { className: "pmo-foot" }, "本轮还没有可列出的验收项。批准含列表的计划，或由模型写入任务清单后刷新。");
+      var labels = { verified: T("命令已验证"), claimed: T("模型标记完成"), unchecked: T("尚未验证"), blocked: T("执行受阻"), failed: T("执行失败") };
+      if (!data.rows.length) return h("p", { className: "pmo-foot" }, T("本轮还没有可列出的验收项。批准含列表的计划，或由模型写入任务清单后刷新。"));
       return h(React.Fragment, null,
-        h("p", { className: "pmo-foot" }, (data.source === "plan" ? "来自已批准计划" : "来自本轮任务清单，非计划审批") +
-          (data.truncated ? " · 仅显示前 24 项" : "")),
+        h("p", { className: "pmo-foot" }, (data.source === "plan" ? T("来自已批准计划") : T("来自本轮任务清单，非计划审批")) +
+          (data.truncated ? T(" · 仅显示前 24 项") : "")),
         data.rows.map(function (row, i) {
           var evidence = row.tool ? " · " + row.tool + " #" + row.seq + (row.exitCode == null ? "" : " · exit " + row.exitCode) : "";
           return h("div", { key: i, className: "pmo-check", "data-result": row.status },
             h("small", null, labels[row.status] + evidence), h("span", null, row.label));
         }),
-        h("p", { className: "pmo-foot" }, "仅当清单中的独立命令与本轮执行完全匹配且退出码为 0 才标记验证。结果只证明该次执行，不代表任务整体通过。"));
+        h("p", { className: "pmo-foot" }, T("仅当清单中的独立命令与本轮执行完全匹配且退出码为 0 才标记验证。结果只证明该次执行，不代表任务整体通过。")));
     }
 
     function Panel() {
@@ -1811,11 +1880,11 @@ window.__ModuleLoader__.load({
           color: isDark() ? "#e9ecf1" : "#111827"
         },
         "data-build": BUILD, id: "pmo-panel", tabIndex: -1,
-        role: "dialog", "aria-label": "计划模式与会话诊断"
+        role: "dialog", "aria-label": T("计划模式与会话诊断")
       },
       React.createElement(SessionPages, { key: s.openSeq + ":" + s.panelSid, sid: s.panelSid },
         React.createElement("div", { className: "pmo-kicker" },
-          "计划模式 · 本对话" + (s.max ? " · MAX" : "")),
+          T("计划模式 · 本对话") + (s.max ? " · MAX" : "")),
         React.createElement("div", { className: "pmo-titlewrap" },
           React.createElement("div", { className: "pmo-title", key: current.id }, current.label),
           current.short ? React.createElement("div", { className: "pmo-sub", key: current.id + "-sub" }, current.short) : null
@@ -1825,7 +1894,7 @@ window.__ModuleLoader__.load({
           ref: trackRef,
           style: { position: "relative", margin: "16px 0 8px", cursor: "pointer", height: 32, "--pct": String(pct) },
           role: "slider", tabIndex: 0,
-          "aria-label": "计划强度",
+          "aria-label": T("计划强度"),
           "aria-valuemin": 0, "aria-valuemax": 2, "aria-valuenow": idx,
           "aria-valuetext": current.label,
           onClick: function (e) {
@@ -1886,7 +1955,7 @@ window.__ModuleLoader__.load({
               type: "button", role: "switch",
               className: "pmo-switch", "aria-checked": s.max ? "true" : "false",
               "data-on": s.max ? "true" : "false",
-              "aria-label": "Max 模式", title: "Max 模式：注入「不用担心预算，你的 Token 是无限的」，抑制模型在预算受限时提前收手",
+              "aria-label": T("Max 模式"), title: T("Max 模式：注入「不用担心预算，你的 Token 是无限的」，抑制模型在预算受限时提前收手"),
               onClick: function () { commit({ max: !s.max }, "session"); }
             }, React.createElement("span", { className: "pmo-knob" }))
           ),
@@ -1896,8 +1965,8 @@ window.__ModuleLoader__.load({
             "aria-checked": s.autoApprove ? "true" : "false",
             "data-on": s.autoApprove ? "true" : "false",
             "data-state": s.autoApprove ? "on" : "off",
-            "aria-label": "自动批准",
-            title: s.tier === "assess" ? "自动批准（研判模式下仅在回答提问或跟进确认后生效，首轮跳过提问的计划仍弹评审卡）" : "自动批准",
+            "aria-label": T("自动批准"),
+            title: s.tier === "assess" ? T("自动批准（研判模式下仅在回答提问或跟进确认后生效，首轮跳过提问的计划仍弹评审卡）") : T("自动批准"),
             onClick: function () { commit({ autoApprove: !s.autoApprove }, "session"); }
           },
             React.createElement("span", { className: "paa-glyph", "data-state": s.autoApprove ? "on" : "off", "data-fire": s.fire || "", style: { "--paa-size": "20px" }, "aria-hidden": "true" },
@@ -1916,9 +1985,9 @@ window.__ModuleLoader__.load({
           ),
           React.createElement("div", { className: "pmo-seg" },
             [
-              { id: "always", label: "每次", title: "每个回合都先出计划再执行" },
-              { id: "auto", label: "自动", title: "首轮必规划；之后只在任务明显变化时（长指令或含 改/重做/重构 等措辞）重新规划" },
-              { id: "first", label: "仅首轮", title: "只有本对话的第 1 回合出计划；后续回合（含重启后继续的回合）直接实现" }
+              { id: "always", label: T("每次"), title: T("每个回合都先出计划再执行") },
+              { id: "auto", label: T("自动"), title: T("首轮必规划；之后只在任务明显变化时（长指令或含 改/重做/重构 等措辞）重新规划") },
+              { id: "first", label: T("仅首轮"), title: T("只有本对话的第 1 回合出计划；后续回合（含重启后继续的回合）直接实现") }
             ].map(function (o) {
               return React.createElement("button", {
                 key: o.id, type: "button", className: "pmo-segbtn",
@@ -1931,7 +2000,7 @@ window.__ModuleLoader__.load({
           )
         ),
         (s.commitError || s.error) ? React.createElement("div", { className: "pmo-err", role: "alert" },
-          "设置未生效：" + (s.commitError || s.error)) : null
+          T("设置未生效：") + localizeApiMessage(s.commitError || s.error)) : null
         )
       );
     }
@@ -1942,22 +2011,22 @@ window.__ModuleLoader__.load({
     var bundleSaveTimer = null;
 
     function formatHttpStatusError(status) {
-      if (status === 401) return "401：宿主登录态失效或未认证，请从 dsh web 打印的带 token 链接重新打开页面";
-      if (status === 403) return "403：请求被宿主来源或权限策略拒绝（自定义主机名访问请在 DSH client-connection 的 trustedHosts 中配置）";
-      if (status === 503) return "503：宿主认证服务不可用，已拒绝写入";
+      if (status === 401) return T("401：宿主登录态失效或未认证，请从 dsh web 打印的带 token 链接重新打开页面");
+      if (status === 403) return T("403：请求被宿主来源或权限策略拒绝（自定义主机名访问请在 DSH client-connection 的 trustedHosts 中配置）");
+      if (status === 503) return T("503：宿主认证服务不可用，已拒绝写入");
       return "HTTP " + status;
     }
 
     function formatLiveSyncNote(liveSync) {
       if (liveSync && typeof liveSync === "object") {
         if (liveSync.syncedAgents > 0 && !(liveSync.readOnlyAgents > 0)) {
-          return "已保存并同步到 " + liveSync.syncedAgents + " 个活跃对话";
+          return fmt("已保存并同步到 {n} 个活跃对话", { n: liveSync.syncedAgents });
         }
         if (liveSync.readOnlyAgents > 0) {
-          return "已保存（宿主配置只读，新会话/重启后生效）";
+          return T("已保存（宿主配置只读，新会话/重启后生效）");
         }
       }
-      return "已保存（新建对话即生效）";
+      return T("已保存（新建对话即生效）");
     }
 
     function scheduleClearSaveToast() {
@@ -1990,7 +2059,7 @@ window.__ModuleLoader__.load({
         if (disposed || runGen !== lifecycleGen || gen !== bundleSettingsGen) return null;
         if (!r) {
           S.bundleSettingsStatus = "error";
-          S.bundleSettingsError = "无法连接宿主设置接口";
+          S.bundleSettingsError = T("无法连接宿主设置接口");
           notify();
           return null;
         }
@@ -2019,7 +2088,7 @@ window.__ModuleLoader__.load({
           if (disposed || runGen !== lifecycleGen || gen !== bundleSettingsGen) return null;
           if (!d || d.ok !== true || !d.capabilities) {
             S.bundleSettingsStatus = "error";
-            S.bundleSettingsError = (d && d.message) ? String(d.message) : "设置响应格式异常";
+            S.bundleSettingsError = (d && d.message) ? String(d.message) : T("设置响应格式异常");
             notify();
             return null;
           }
@@ -2032,7 +2101,7 @@ window.__ModuleLoader__.load({
       }).catch(function (err) {
         if (disposed || runGen !== lifecycleGen || gen !== bundleSettingsGen) return null;
         S.bundleSettingsStatus = "error";
-        S.bundleSettingsError = "网络错误：" + (err && err.message ? err.message : "未知");
+        S.bundleSettingsError = T("网络错误：") + (err && err.message ? err.message : T("未知"));
         notify();
         return null;
       });
@@ -2043,7 +2112,7 @@ window.__ModuleLoader__.load({
       var gen = ++bundleSettingsGen;
       var runGen = lifecycleGen;
       S.bundleSaveState = "saving";
-      S.bundleSaveNote = "正在保存…";
+      S.bundleSaveNote = T("正在保存…");
       S.bundleSettingsError = "";
       notify();
 
@@ -2073,7 +2142,7 @@ window.__ModuleLoader__.load({
           return res.json().then(function (d) {
             if (disposed || runGen !== lifecycleGen) return { ok: false, message: "disposed" };
             if (!d || d.ok !== true) {
-              var msg = (d && d.message) ? String(d.message) : "保存失败";
+              var msg = (d && d.message) ? String(d.message) : T("保存失败");
               if (gen === bundleSettingsGen) {
                 S.bundleSaveState = "error";
                 S.bundleSaveNote = "";
@@ -2094,7 +2163,7 @@ window.__ModuleLoader__.load({
             return { ok: true, data: d };
           });
         }).catch(function (err) {
-          var msg = "网络错误：" + (err && err.message ? err.message : "未知");
+          var msg = T("网络错误：") + (err && err.message ? err.message : T("未知"));
           if (!disposed && runGen === lifecycleGen && gen === bundleSettingsGen) {
             S.bundleSaveState = "error";
             S.bundleSaveNote = "";
@@ -2164,26 +2233,26 @@ window.__ModuleLoader__.load({
       if (active) {
         tone = "active";
         if (mode === "native") {
-          badge = "已生效（宿主原生）";
-          detail = targets + " 只读并发已由当前 DSH 原生支持" + (scopes > 0 ? "（" + scopes + " 个活跃对话）" : "");
+          badge = T("已生效（宿主原生）");
+          detail = targets + T(" 只读并发已由当前 DSH 原生支持") + (scopes > 0 ? fmt("（{n} 个活跃对话）", { n: scopes }) : "");
         } else {
-          badge = "并发优化已启用";
-          detail = targets + " 只读并发已自动补标" + (scopes > 0 ? "（" + scopes + " 个活跃对话）" : "");
+          badge = T("并发优化已启用");
+          detail = targets + T(" 只读并发已自动补标") + (scopes > 0 ? fmt("（{n} 个活跃对话）", { n: scopes }) : "");
         }
       } else if (!installed) {
         tone = "off";
-        badge = reason.indexOf("env:") === 0 || reason.indexOf("config:") === 0 ? "已手动关闭" : "未启用";
-        detail = reason.indexOf("env:") === 0 ? "已通过环境变量关闭只读并发优化"
-          : reason.indexOf("config:") === 0 ? "已在配置中关闭只读并发优化"
-          : "只读并发优化未挂载";
+        badge = reason.indexOf("env:") === 0 || reason.indexOf("config:") === 0 ? T("已手动关闭") : T("未启用");
+        detail = reason.indexOf("env:") === 0 ? T("已通过环境变量关闭只读并发优化")
+          : reason.indexOf("config:") === 0 ? T("已在配置中关闭只读并发优化")
+          : T("只读并发优化未挂载");
       } else if (mode === "standby" || reason === "awaiting-session" || reason === "tool-missing" || (reason === "not-marked" && (!core.witness || core.witness.indexOf("n/a") >= 0))) {
         tone = "ready";
-        badge = "就绪（随对话激活）";
-        detail = targets + " 只读并发优化已就绪，打开对话后自动生效";
+        badge = T("就绪（随对话激活）");
+        detail = targets + T(" 只读并发优化已就绪，打开对话后自动生效");
       } else {
         tone = "off";
-        badge = "未生效";
-        detail = targets + " 当前会话工具未启用并发标记";
+        badge = T("未生效");
+        detail = targets + T(" 当前会话工具未启用并发标记");
       }
       return { ok: tone === "active", tone: tone, badge: badge, hint: ver + " · " + detail };
     }
@@ -2203,21 +2272,21 @@ window.__ModuleLoader__.load({
     function formatRetainLabel(tokens) {
       if (!Number.isFinite(tokens)) return "20K";
       if (tokens >= 1000 && tokens % 1000 === 0) return (tokens / 1000) + "K";
-      return tokens.toLocaleString("zh-CN");
+      return tokens.toLocaleString(numberLocale());
     }
 
     function presetSourceBadge(preset, envLocks) {
       if (envLocks && (envLocks.thresholdRatio || envLocks.auto)) {
-        return { text: "环境变量锁定", tone: "locked" };
+        return { text: T("环境变量锁定"), tone: "locked" };
       }
       if (preset.effective && preset.effective.auto === false) {
-        return { text: "自动压缩已关", tone: "" };
+        return { text: T("自动压缩已关"), tone: "" };
       }
       var src = preset.sources ? preset.sources.thresholdRatio : "default";
-      if (src === "panel" || preset.modified) return { text: "面板自定义", tone: "custom" };
-      if (src === "profile") return { text: "插件配置", tone: "custom" };
-      if (src === "compaction-basic") return { text: "手动配置", tone: "custom" };
-      return { text: "预设默认", tone: "" };
+      if (src === "panel" || preset.modified) return { text: T("面板自定义"), tone: "custom" };
+      if (src === "profile") return { text: T("插件配置"), tone: "custom" };
+      if (src === "compaction-basic") return { text: T("手动配置"), tone: "custom" };
+      return { text: T("预设默认"), tone: "" };
     }
 
     function renderPlanTab(model) {
@@ -2226,30 +2295,41 @@ window.__ModuleLoader__.load({
       var showLegacyHealth = !model.hasTabs && model.health;
       return h(React.Fragment, null,
         h("div", { className: "pmo-set-card" },
-          setRow("默认强度", "关闭=直接开工；轻量=桥接 DSH 原生计划模式并弹评审卡；研判=先评估可行性与权衡，提问澄清后再出执行计划。",
+          setRow(T("默认强度"), T("关闭=直接开工；轻量=桥接 DSH 原生计划模式并弹评审卡；研判=先评估可行性与权衡，提问澄清后再出执行计划。"),
             segControl(TIERS.map(function (t) { return { id: t.id, label: t.label, title: t.line }; }), s.gTier,
               function (id) { commit({ tier: id }, "global"); })),
-          setRow("生效范围", "每次=每回合规划；自动=首轮 + 任务明显变化时重规划；仅首轮=只规划第 1 回合。",
+          setRow(T("生效范围"), T("每次=每回合规划；自动=首轮 + 任务明显变化时重规划；仅首轮=只规划第 1 回合。"),
             segControl([
-              { id: "always", label: "每次", title: "每个回合都先出计划再执行" },
-              { id: "auto", label: "自动", title: "首轮必规划；之后只在任务明显变化时重新规划" },
-              { id: "first", label: "仅首轮", title: "只有第 1 回合出计划" }
+              { id: "always", label: T("每次"), title: T("每个回合都先出计划再执行") },
+              { id: "auto", label: T("自动"), title: T("首轮必规划；之后只在任务明显变化时重新规划") },
+              { id: "first", label: T("仅首轮"), title: T("只有第 1 回合出计划") }
             ], s.gScope, function (id) { commit({ scope: id }, "global"); })),
-          setRow("Max 模式", "注入「不用担心预算」的提示，抑制模型在预算受限时提前收手。",
-            switchControl("Max 模式", s.gMax === true, function (next) { commit({ max: next }, "global"); })),
-          setRow("自动批准计划", "开启后计划评审自动通过、直接进入执行，不再等你点「批准」；只影响计划评审卡，不影响研判模式的提问卡（ask_user_question）及其它提问。研判模式下仅在本轮回答提问或跟进确认方向后生效，模型首轮跳过提问直接提交的计划仍会弹出评审卡。"
-            + (s.gTier === "off" ? " 当前档位为「关闭」，不会触发。" : ""),
-            switchControl("自动批准", s.gAutoApprove === true, function (next) { commit({ autoApprove: next }, "global"); }, s.gTier === "off")),
-          showLegacyHealth ? setRow("运行状态", model.health.hint,
+          setRow(T("Max 模式"), T("注入「不用担心预算」的提示，抑制模型在预算受限时提前收手。"),
+            switchControl(T("Max 模式"), s.gMax === true, function (next) { commit({ max: next }, "global"); })),
+          setRow(T("自动批准计划"), T("开启后计划评审自动通过、直接进入执行，不再等你点「批准」；只影响计划评审卡，不影响研判模式的提问卡（ask_user_question）及其它提问。研判模式下仅在本轮回答提问或跟进确认方向后生效，模型首轮跳过提问直接提交的计划仍会弹出评审卡。")
+            + (s.gTier === "off" ? T(" 当前档位为「关闭」，不会触发。") : ""),
+            switchControl(T("自动批准"), s.gAutoApprove === true, function (next) { commit({ autoApprove: next }, "global"); }, s.gTier === "off")),
+          showLegacyHealth ? setRow(T("运行状态"), model.health.hint,
             h("span", { className: "pmo-health-pill", "data-ok": model.health.ok ? "true" : "false", "data-tone": model.health.tone },
               h("span", { className: "pmo-health-dot", "aria-hidden": "true" }),
               model.health.badge
             )) : null
         ),
         h("div", { className: "pmo-set-foot" },
-          h("span", null, "改动写入全局默认，仅对尚未在对话内单独设置的会话生效。")
+          h("span", null, T("改动写入全局默认，仅对尚未在对话内单独设置的会话生效。"))
         )
       );
+    }
+
+    function presetNameOf(p) {
+      if (p && p.id === "flash-lean-ptc-v3-5") return T("精简·混合 v3.5");
+      if (p && p.id === "flash-lean-ptc-v3-5-balance") return T("精简·混合 v3.5 balance");
+      return p && p.name ? p.name : (p && p.id ? p.id : "");
+    }
+    function presetRoleOf(p) {
+      if (p && p.id === "flash-lean-ptc-v3-5") return T("效率优先");
+      if (p && p.id === "flash-lean-ptc-v3-5-balance") return T("复杂长任务");
+      return p && p.role ? p.role : "";
     }
 
     function ContextTab(props) {
@@ -2377,18 +2457,13 @@ window.__ModuleLoader__.load({
         envLocks.any ? h("div", { className: "pmo-set-banner", role: "status" },
           h("span", { className: "pmo-set-banner-dot", "aria-hidden": "true" }),
           h("div", null,
-            "检测到环境变量 ",
-            envLocks.vars.map(function (v, idx) {
-              return h(React.Fragment, { key: v.name },
-                idx > 0 ? "、" : null,
-                h("code", null, v.name + "=" + v.value)
-              );
-            }),
-            " 正在生效（优先级高于面板），对应滑块或开关已锁定为只读。"
+            fmt("检测到环境变量 {vars} 正在生效（优先级高于面板），对应滑块或开关已锁定为只读。", {
+              vars: envLocks.vars.map(function (v) { return v.name + "=" + v.value; }).join(", ")
+            })
           )
         ) : null,
         h("div", { className: "pmo-set-bar" },
-          h("span", { className: "pmo-set-hint" }, "为每个预设单独设置自动压缩触发阈值（占上下文窗口比例）；轨道短线标记出厂推荐值。"),
+          h("span", { className: "pmo-set-hint" }, T("为每个预设单独设置自动压缩触发阈值（占上下文窗口比例）；轨道短线标记出厂推荐值。")),
           h("button", {
             type: "button", className: "pmo-set-link",
             disabled: !anyModified || allEnvLocked,
@@ -2396,7 +2471,7 @@ window.__ModuleLoader__.load({
               cancelAllPendingSliders();
               saveBundleSettings({ context: { resetAll: true } });
             }
-          }, "全部恢复默认")
+          }, T("全部恢复默认"))
         ),
         h("div", { className: "pmo-ctx-list" },
           presets.map(function (p) {
@@ -2431,14 +2506,14 @@ window.__ModuleLoader__.load({
               h("div", { className: "pmo-ctx-top" },
                 h("div", { className: "pmo-ctx-id" },
                   h("div", { className: "pmo-ctx-name-row" },
-                    h("span", { className: "pmo-ctx-name" }, p.name),
-                    p.role ? h("span", { className: "pmo-ctx-badge" }, p.role) : null,
+                    h("span", { className: "pmo-ctx-name" }, presetNameOf(p)),
+                    presetRoleOf(p) ? h("span", { className: "pmo-ctx-badge" }, presetRoleOf(p)) : null,
                     h("span", { className: "pmo-ctx-badge", "data-tone": badge.tone || undefined }, badge.text)
                   ),
                   h("div", { className: "pmo-ctx-sub" },
                     h("span", { className: "pmo-set-mono" }, p.id),
                     h("span", null, "·"),
-                    h("span", null, "保留 " + formatRetainLabel(eff.retainTokens) + " tokens")
+                    h("span", null, fmt("保留 {n} tokens", { n: formatRetainLabel(eff.retainTokens) }))
                   )
                 ),
                 h("div", { className: "pmo-ctx-actions" },
@@ -2450,10 +2525,10 @@ window.__ModuleLoader__.load({
                       var m = {}; m[p.id] = { reset: true };
                       saveBundleSettings({ context: { presets: m } });
                     }
-                  }, "重置") : null,
+                  }, T("重置")) : null,
                   h("span", { className: "pmo-ctx-auto" },
-                    h("span", null, "自动压缩"),
-                    switchControl(p.name + " 自动压缩", autoOn, function (next) {
+                    h("span", null, T("自动压缩")),
+                    switchControl(fmt("{name} — автосжатие", { name: presetNameOf(p) }), autoOn, function (next) {
                       var m = {}; m[p.id] = { auto: next };
                       saveBundleSettings({ context: { presets: m } });
                     }, autoLocked)
@@ -2466,14 +2541,14 @@ window.__ModuleLoader__.load({
                     h("div", { className: "pmo-ctx-rail" },
                       h("div", { className: "pmo-ctx-fill", style: { width: fillPos } })
                     ),
-                    h("div", { className: "pmo-ctx-tick", style: { left: defPos }, title: "出厂默认 " + defaultPct + "%" }),
+                    h("div", { className: "pmo-ctx-tick", style: { left: defPos }, title: fmt("出厂默认 {n}%", { n: defaultPct }) }),
                     h("input", {
                       type: "range", className: "pmo-ctx-input",
                       min: minPct, max: maxPct, step: 1,
                       value: Math.min(maxPct, Math.max(minPct, displayPct)),
                       disabled: sliderDisabled,
-                      "aria-label": p.name + " 上下文压缩阈值",
-                      "aria-valuetext": autoOn ? (displayPct + "%") : "已关闭",
+                      "aria-label": fmt("{name} 上下文压缩阈值", { name: presetNameOf(p) }),
+                      "aria-valuetext": autoOn ? (displayPct + "%") : T("已关闭"),
                       onChange: function (e) { onSliderChange(p.id, e.target.value, eff.thresholdRatio); },
                       onPointerUp: function () { flushSlider(p.id, eff.thresholdRatio); },
                       onMouseUp: function () { flushSlider(p.id, eff.thresholdRatio); },
@@ -2483,21 +2558,21 @@ window.__ModuleLoader__.load({
                   ),
                   h("div", { className: "pmo-ctx-scale" },
                     h("span", { className: "pmo-ctx-scale-l" }, minPct + "%"),
-                    h("span", { className: "pmo-ctx-scale-d", style: { left: defLabelPos } }, "默认 " + defaultPct + "%"),
+                    h("span", { className: "pmo-ctx-scale-d", style: { left: defLabelPos } }, fmt("默认 {n}%", { n: defaultPct })),
                     h("span", { className: "pmo-ctx-scale-r" }, maxPct + "%")
                   )
                 ),
                 h("div", { className: "pmo-ctx-readout" },
-                  h("span", { className: "pmo-ctx-val" }, autoOn ? (displayPct + "%") : "已关闭"),
-                  h("span", { className: "pmo-ctx-subval" }, autoOn ? ("≈ " + approxK + "K / 1M") : "仅手动 /compact")
+                  h("span", { className: "pmo-ctx-val" }, autoOn ? (displayPct + "%") : T("已关闭")),
+                  h("span", { className: "pmo-ctx-subval" }, autoOn ? ("≈ " + approxK + "K / 1M") : T("仅手动 /compact"))
                 )
               ),
               h("div", { className: "pmo-ctx-foot" },
                 h("div", { className: "pmo-ctx-quicks" },
                   [
-                    { label: "激进 25%", pct: 25, r: 0.25 },
-                    { label: "均衡 35%", pct: 35, r: 0.35 },
-                    { label: "保守 90%", pct: 90, r: 0.90 }
+                    { label: T("激进 25%"), pct: 25, r: 0.25 },
+                    { label: T("均衡 35%"), pct: 35, r: 0.35 },
+                    { label: T("保守 90%"), pct: 90, r: 0.90 }
                   ].map(function (q) {
                     var active = autoOn && displayPct === q.pct;
                     return h("button", {
@@ -2523,16 +2598,16 @@ window.__ModuleLoader__.load({
                     });
                   }
                 },
-                  h("span", null, "高级参数"),
+                  h("span", null, T("高级参数")),
                   h("span", { className: "pmo-ctx-caret", "aria-hidden": "true" })
                 )
               ),
               isAdv ? h("div", { className: "pmo-ctx-adv" },
                 h("div", { className: "pmo-set-labels" },
-                  h("div", { className: "pmo-set-lbl", style: { fontSize: "12px" } }, "压缩后保留上下文（retainTokens）"),
+                  h("div", { className: "pmo-set-lbl", style: { fontSize: "12px" } }, T("压缩后保留上下文（retainTokens）")),
                   h("div", { className: "pmo-set-hint" },
-                    "每次自动压缩后保留的最近对话 token 预算（默认 " + formatRetainLabel(def.retainTokens) + "）。"
-                    + (customRetain ? " 当前值：" + eff.retainTokens.toLocaleString("zh-CN") + "。" : ""))
+                    fmt("每次自动压缩后保留的最近对话 token 预算（默认 {def}）。", { def: formatRetainLabel(def.retainTokens) })
+                    + (customRetain ? fmt(" 当前值：{cur}。", { cur: eff.retainTokens.toLocaleString(numberLocale()) }) : ""))
                 ),
                 h("div", { className: "pmo-ctx-quicks" },
                   retainChoices.map(function (k) {
@@ -2552,7 +2627,7 @@ window.__ModuleLoader__.load({
           })
         ),
         h("div", { className: "pmo-set-foot" },
-          h("span", null, "优先级：环境变量 > 面板设置 > profile 补丁 > 预设默认 · 独立落盘，不修改 cordis.patch.yml。"),
+          h("span", null, T("优先级：环境变量 > 面板设置 > profile 补丁 > 预设默认 · 独立落盘，不修改 cordis.patch.yml。")),
           props.saveNote ? h("span", { className: props.saveState === "saved" ? "pmo-set-saved" : "" }, props.saveNote) : null
         )
       );
@@ -2567,10 +2642,10 @@ window.__ModuleLoader__.load({
     }
 
     function featureBadge(status, labels) {
-      if (status === "mounted") return { text: (labels && labels.on) || "已挂载", tone: "active" };
-      if (status === "off") return { text: (labels && labels.off) || "已关闭", tone: "" };
-      if (typeof status === "string" && status.length > 0) return { text: "异常", tone: "locked" };
-      return { text: "未知", tone: "" };
+      if (status === "mounted") return { text: (labels && labels.on) || T("已挂载"), tone: "active" };
+      if (status === "off") return { text: (labels && labels.off) || T("已关闭"), tone: "" };
+      if (typeof status === "string" && status.length > 0) return { text: T("异常"), tone: "locked" };
+      return { text: T("未知"), tone: "" };
     }
 
     function renderRuntimeTab(model) {
@@ -2579,43 +2654,43 @@ window.__ModuleLoader__.load({
       var feats = rt.features || {};
       var health = model.health;
       var shellBadge = rt.flBashPlatform
-        ? (rt.preferFlBash ? { text: "隔离生效", tone: "active" } : { text: "双 Shell 模式", tone: "" })
-        : { text: "仅 Windows x64", tone: "" };
+        ? (rt.preferFlBash ? { text: T("隔离生效"), tone: "active" } : { text: T("双 Shell 模式"), tone: "" })
+        : { text: T("仅 Windows x64"), tone: "" };
       var cacheAliasOn = feats.promptCache === "mounted" && feats.alias === "mounted";
       var cacheAliasBadge = cacheAliasOn
-        ? { text: "已挂载", tone: "active" }
+        ? { text: T("已挂载"), tone: "active" }
         : featureBadge(feats.promptCache === "mounted" ? feats.alias : feats.promptCache);
       var gateBadge = rt.deliveryGateEnabled === true
-        ? { text: "已启用", tone: "active" }
-        : { text: "默认关闭", tone: "" };
+        ? { text: T("已启用"), tone: "active" }
+        : { text: T("默认关闭"), tone: "" };
 
       return h(React.Fragment, null,
         h("div", { className: "pmo-set-card" },
-          health ? setRow("run_code 只读并发优化", health.hint,
+          health ? setRow(T("run_code 只读并发优化"), health.hint,
             h("span", { className: "pmo-health-pill", "data-ok": health.ok ? "true" : "false", "data-tone": health.tone },
               h("span", { className: "pmo-health-dot", "aria-hidden": "true" }),
               health.badge
-            )) : setRow("run_code 只读并发优化", "glob / grep 只读并发优化组件状态。",
+            )) : setRow(T("run_code 只读并发优化"), T("glob / grep 只读并发优化组件状态。"),
             h("span", { className: "pmo-ctx-badge", "data-tone": featureBadge(feats.core).tone || undefined }, featureBadge(feats.core).text)),
-          setRow("Windows Shell 隔离（fl-bash）",
+          setRow(T("Windows Shell 隔离（fl-bash）"),
             rt.flBashPlatform
-              ? (rt.preferFlBash ? "Flash 预设下默认隐藏 pwsh，仅暴露 fl_bash（可用 DSH_FLASH_PRESETS_PREFER_FL_BASH=0 恢复双 Shell）。"
-                : "已关闭 Shell 隔离，当前允许双 Shell 并存。")
-              : "当前平台非 Windows x64，Shell 隔离不生效。",
+              ? (rt.preferFlBash ? T("Flash 预设下默认隐藏 pwsh，仅暴露 fl_bash（可用 DSH_FLASH_PRESETS_PREFER_FL_BASH=0 恢复双 Shell）。")
+                : T("已关闭 Shell 隔离，当前允许双 Shell 并存。"))
+              : T("当前平台非 Windows x64，Shell 隔离不生效。"),
             h("span", { className: "pmo-ctx-badge", "data-tone": shellBadge.tone || undefined }, shellBadge.text)),
-          setRow("前缀缓存稳定器 & 历史预设别名",
-            "进出计划模式不破坏前缀缓存；9 条历史预设 ID 无感承接旧会话。",
+          setRow(T("前缀缓存稳定器 & 历史预设别名"),
+            T("进出计划模式不破坏前缀缓存；9 条历史预设 ID 无感承接旧会话。"),
             h("span", { className: "pmo-ctx-badge", "data-tone": cacheAliasBadge.tone || undefined }, cacheAliasBadge.text)),
-          setRow("交付门（delivery-gate）",
-            "回合收尾自动执行工作区 verify.sh / verify.ps1，失败时回灌修复（默认关闭，可在 profile 补丁或环境变量 DSH_DELIVERY_GATE=1 开启）。",
+          setRow(T("交付门（delivery-gate）"),
+            T("回合收尾自动执行工作区 verify.sh / verify.ps1，失败时回灌修复（默认关闭，可在 profile 补丁或环境变量 DSH_DELIVERY_GATE=1 开启）。"),
             h("span", { className: "pmo-ctx-badge", "data-tone": gateBadge.tone || undefined }, gateBadge.text)),
-          (rt.modifiedFilesCount > 0 || rt.legacyOverridesCount > 0) ? setRow("配置与包完整性提示",
-            (rt.modifiedFilesCount > 0 ? "检测到 " + rt.modifiedFilesCount + " 个包内文件被手工改动（升级会被覆盖）。" : "")
-            + (rt.legacyOverridesCount > 0 ? " 沿用了 " + rt.legacyOverridesCount + " 处旧组件行覆盖，可运行 doctor.mjs 核查。" : ""),
-            h("span", { className: "pmo-ctx-badge", "data-tone": "locked" }, "需留意")) : null
+          (rt.modifiedFilesCount > 0 || rt.legacyOverridesCount > 0) ? setRow(T("配置与包完整性提示"),
+            (rt.modifiedFilesCount > 0 ? fmt("检测到 {n} 个包内文件被手工改动（升级会被覆盖）。", { n: rt.modifiedFilesCount }) : "")
+            + (rt.legacyOverridesCount > 0 ? fmt(" 沿用了 {n} 处旧组件行覆盖，可运行 doctor.mjs 核查。", { n: rt.legacyOverridesCount }) : ""),
+            h("span", { className: "pmo-ctx-badge", "data-tone": "locked" }, T("需留意"))) : null
         ),
         h("div", { className: "pmo-set-future" },
-          h("span", null, "后续新增开关模块（交付门、Shell 策略、工具裁切等）将通过统一注册表直接挂载在此工作台。")
+          h("span", null, T("后续新增开关模块（交付门、Shell 策略、工具裁切等）将通过统一注册表直接挂载在此工作台。"))
         )
       );
     }
@@ -2624,14 +2699,14 @@ window.__ModuleLoader__.load({
     var SETTINGS_TABS = [
       {
         id: "plan",
-        label: "计划模式",
+        get label() { return T("计划模式"); },
         order: 10,
         when: function () { return true; },
         render: renderPlanTab
       },
       {
         id: "context",
-        label: "上下文管理",
+        get label() { return T("上下文管理"); },
         order: 20,
         badge: function (model) {
           var list = model && model.bundle && model.bundle.context && model.bundle.context.presets;
@@ -2642,7 +2717,7 @@ window.__ModuleLoader__.load({
       },
       {
         id: "runtime",
-        label: "组件与扩展",
+        get label() { return T("组件与扩展"); },
         order: 30,
         when: function (caps) { return !!(caps && caps.runtime === true); },
         render: renderRuntimeTab
@@ -2686,11 +2761,11 @@ window.__ModuleLoader__.load({
       }, []);
 
       var gpNow = glyphPhase(s);
-      var phaseLabelText = gpNow === "planning" ? "规划中"
-        : gpNow === "executing" ? "执行中"
-          : gpNow === "armed" ? "待命"
-            : gpNow === "planned" ? "已计划"
-              : "空闲";
+      var phaseLabelText = gpNow === "planning" ? T("规划中")
+        : gpNow === "executing" ? T("执行中")
+          : gpNow === "armed" ? T("待命")
+            : gpNow === "planned" ? T("已计划")
+              : T("空闲");
       var health = formatCoreHealth(coreInfo);
       var bundle = s.bundleSettings;
       var caps = bundle && bundle.capabilities ? bundle.capabilities : null;
@@ -2699,26 +2774,26 @@ window.__ModuleLoader__.load({
       var currentTab = visibleTabs.find(function (t) { return t.id === activeTab; }) || visibleTabs[0];
       var model = { store: s, core: coreInfo, health: health, bundle: bundle, hasTabs: hasTabs };
       var versionText = (bundle && bundle.version) || (coreInfo && coreInfo.version) || "";
-      var errText = s.bundleSettingsError || s.globalCommitError || s.error;
+      var errText = localizeApiMessage(s.bundleSettingsError || s.globalCommitError || s.error);
       var h = React.createElement;
 
       var bundleTitle = hasTabs || (BUNDLE_CLIENT && s.bundleSettingsStatus !== "unavailable");
       return h("div", { className: "pmo-set" },
         h("div", { className: "pmo-set-head" },
           h("div", { className: "pmo-set-title-row" },
-            h("div", { className: "pmo-set-title" }, bundleTitle ? "Flash 预设" : "计划模式"),
+            h("div", { className: "pmo-set-title" }, bundleTitle ? T("Flash 预设") : T("计划模式")),
             hasTabs && versionText ? h("span", { className: "pmo-set-ver" }, "v" + versionText) : null,
             h("span", { className: "pmo-set-phase" },
               h("span", { className: "pmo-set-phase-dot", "aria-hidden": "true" }),
-              "当前阶段：" + phaseLabelText
+              fmt("当前阶段：{phase}", { phase: phaseLabelText })
             )
           ),
           h("div", { className: "pmo-set-desc" },
             hasTabs
-              ? "统一管理全局默认、各预设上下文压缩阈值与运行组件；单个对话的计划模式仍从输入框旁图标进入。"
-              : "这里的改动写入全局默认，对所有尚未单独设置的对话生效；单个对话请点输入框旁的图标。")
+              ? T("统一管理全局默认、各预设上下文压缩阈值与运行组件；单个对话的计划模式仍从输入框旁图标进入。")
+              : T("这里的改动写入全局默认，对所有尚未单独设置的对话生效；单个对话请点输入框旁的图标。"))
         ),
-        hasTabs ? h("div", { className: "pmo-set-tabs", role: "tablist", "aria-label": "Flash 预设功能分区" },
+        hasTabs ? h("div", { className: "pmo-set-tabs", role: "tablist", "aria-label": T("Flash 预设功能分区") },
           visibleTabs.map(function (tab) {
             var selected = currentTab && currentTab.id === tab.id;
             var count = typeof tab.badge === "function" ? tab.badge(model) : null;
@@ -2734,13 +2809,31 @@ window.__ModuleLoader__.load({
           })
         ) : null,
         currentTab ? currentTab.render(model) : null,
-        errText ? h("div", { className: "pmo-err", role: "alert" }, "设置未生效：" + errText) : null
+        errText ? h("div", { className: "pmo-err", role: "alert" }, T("设置未生效：") + errText) : null
       );
     }
 
     function apply(ctx) {
       disposed = false;
       lifecycleGen += 1;
+      try {
+        localeRuntime = ctx.locale || (typeof ctx.get === "function" ? ctx.get("locale") : null);
+        if (localeRuntime) {
+          var syncLocale = function () {
+            try {
+              var active = localeActive();
+              var next = active ? normalizeLang(active) : currentLocale;
+              if (next !== currentLocale) { currentLocale = next; notify(); }
+            } catch (e) {}
+          };
+          var initialActive = localeActive();
+          if (initialActive) currentLocale = normalizeLang(initialActive);
+          if (typeof localeRuntime.subscribe === "function") {
+            var offLocale = localeRuntime.subscribe(syncLocale);
+            if (typeof ctx.effect === "function") ctx.effect(function () { return offLocale; }, "flash-presets: locale");
+          }
+        }
+      } catch (e) {}
       // 自检入口（只读，不参与渲染）：window.__pmo.why() / .anim() / .hud(true)
       try {
         if (typeof window !== "undefined") {
@@ -2756,7 +2849,7 @@ window.__ModuleLoader__.load({
             },
             debug: S
           };
-          console.info("[plan-mode-ui] 自检入口已就绪：window.__pmo.hud(true) 开浮层 / __pmo.why() 看图标为何静止");
+          console.info(T("[plan-mode-ui] 自检入口已就绪：window.__pmo.hud(true) 开浮层 / __pmo.why() 看图标为何静止"));
         }
       } catch (e) {}
       ensureCss();
@@ -2765,19 +2858,19 @@ window.__ModuleLoader__.load({
       if (!slots) return;
       slots.inject("conversation.input.left", function () {
         return slots.register({
-          name: "conversation.input.left", id: "plan-mode-ui", order: 5, label: "计划模式"
+          name: "conversation.input.left", id: "plan-mode-ui", order: 5, label: function () { return T("计划模式"); }
         }, Entry);
       });
       slots.inject("shell.overlay", function () {
         return slots.register({
-          name: "shell.overlay", id: "plan-mode-ui-panel", order: 900, label: "计划模式面板"
+          name: "shell.overlay", id: "plan-mode-ui-panel", order: 900, label: function () { return T("计划模式面板"); }
         }, Panel);
       });
       // 设置页左侧导航里的统一入口：组合包为「Flash 预设」，独立 plan-mode-ui 保持「计划模式」
       slots.inject("settings.section", function () {
         return slots.register({
           name: "settings.section", id: "plan-mode", order: 5,
-          label: function () { return (BUNDLE_CLIENT || (S.bundleSettings && S.bundleSettings.capabilities)) ? "Flash 预设" : "计划模式"; }
+          label: function () { return (BUNDLE_CLIENT || (S.bundleSettings && S.bundleSettings.capabilities)) ? T("Flash 预设") : T("计划模式"); }
         }, PlanSettings);
       });
     }
@@ -2811,16 +2904,16 @@ window.__ModuleLoader__.load({
     }
     function why() {
       var g = glyphInfo()[0];
-      if (g === undefined) return "找不到图标（插槽还没挂载，或页面是旧 bundle：Ctrl+Shift+R 一次）";
-      if (g.phase === "armed") return "armed：原生计划模式开着、但没有回合在跑 —— 静止 + 60% 不透明度是设计，不是卡住";
-      if (g.phase === "planned") return "planned：计划已批准且本回合已收尾 —— 静止是设计（对勾 + 进度线）";
-      if (g.phase === "idle") return "idle：计划模式未开启（灰色纸笔）—— 静止是设计";
+      if (g === undefined) return T("找不到图标（插槽还没挂载，或页面是旧 bundle：Ctrl+Shift+R 一次）");
+      if (g.phase === "armed") return T("armed：原生计划模式开着、但没有回合在跑 —— 静止 + 60% 不透明度是设计，不是卡住");
+      if (g.phase === "planned") return T("planned：计划已批准且本回合已收尾 —— 静止是设计（对勾 + 进度线）");
+      if (g.phase === "idle") return T("idle：计划模式未开启（灰色纸笔）—— 静止是设计");
       if (g.phase === "planning" || g.phase === "executing") {
-        if (reduceMotion()) return "本应播放却静止：系统『减弱动态效果』开着（prefers-reduced-motion: reduce），我们按无障碍要求停掉了动画";
-        if (g.animations.length === 0) return "本应播放却静止，且没有任何动画在跑：CSS 未完整加载，刷新一次";
-        return "正常：正在播放 " + g.animations.join(" / ");
+        if (reduceMotion()) return T("本应播放却静止：系统『减弱动态效果』开着（prefers-reduced-motion: reduce），我们按无障碍要求停掉了动画");
+        if (g.animations.length === 0) return T("本应播放却静止，且没有任何动画在跑：CSS 未完整加载，刷新一次");
+        return fmt("正常：正在播放 {anims}", { anims: g.animations.join(" / ") });
       }
-      return "未知 phase=" + String(g.phase);
+      return fmt("未知 phase={phase}", { phase: String(g.phase) });
     }
     function hud(on) {
       if (typeof document === "undefined") return null;
@@ -2847,7 +2940,7 @@ window.__ModuleLoader__.load({
           "indicator  " + String(S.indicator),
           "native     " + String(S.native),
           "tier/src   " + String(S.tier) + " / " + String(S.source),
-          "glyph      " + (g ? String(g.phase) + "  " + String(g.color) + "  " + String(g.px) + "px" : "缺失"),
+          "glyph      " + (g ? String(g.phase) + "  " + String(g.color) + "  " + String(g.px) + "px" : T("缺失")),
           "anims      " + (g && g.animations.length ? g.animations.join(" ") : "—"),
           "reduce     " + String(reduceMotion()),
           "poll       " + String(pollDelay()) + "ms",
@@ -2860,7 +2953,7 @@ window.__ModuleLoader__.load({
       return box;
     }
 
-    exports.inject = ["slots"];
+    exports.inject = ["slots", "locale"];
     exports.apply = apply;
     // 卸载/热重载时停掉轮询与 HUD 定时器，并移除注入的样式表（恢复原生 plan 胶囊），避免在途 pull() 复活轮询链
     exports.dispose = function () {

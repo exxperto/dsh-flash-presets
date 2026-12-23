@@ -177,12 +177,12 @@ function Install-Modern {
   Write-Host ''
   Write-Host '安装完成。web profile 是 live reload：无需重启，刷新 GUI 即可在预设列表看到'
   $names = @{
-    'flash-lean-ptc-v3-5' = '精简·混合 v3.5（lean-v3.5）'
+    'flash-lean-ptc-v3-5' = 'Flash Lean v3.5 (lean-v3.5)'
   }
   Write-Host ($names[$Presets] -join ' / ')
   Write-Host '  已写入：独立纯 YAML 预设 v3.5（自动切为原生 PTC；旧托管块含 v3、v3 balance 或 v3-lite 时会自动保留 order:99 兼容行）。'
   Write-Host '  本脚本会整块替换旧托管块，移除已退役的 v1、v2、v3.6、v3.7。'
-  Write-Host '  未安装：精简·混合 v3.5 balance、自适应混合展示层与 R2b 纠错、计划模式组件、旧 ID 兼容层、glob/grep 只读并发、fl-bash。'
+  Write-Host '  未安装：Flash Lean v3.5 balance、自适应混合展示层与 R2b 纠错、计划模式组件、旧 ID 兼容层、glob/grep 只读并发、fl-bash。'
   Write-Host '  上述功能仅随插件卡提供，如需完整功能请先卸载脚本预设，再运行：'
   Write-Host "    dsh plugin --profile $Profile add github:LarryE135/dsh-flash-presets#v0.4.4"
   Write-Host '    两者二选一：本脚本写过预设之后要改装插件卡，请先 -Uninstall（都装会被默认拒绝：预设会重复注册）。'

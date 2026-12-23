@@ -104,8 +104,8 @@ check(/\*\.ps1[^\n]*eol=lf/.test(ga), '.gitattributes 把 *.ps1 钉为 LF（声�
 const sh = read(path.join(here, 'install.sh')) || '';
 // 显示名口径：0.4.3 起为「精简·混合 v3.5（lean-v3.5）」/「精简·混合 v3.5 balance」；正则按「精简·PTC/混合」前缀取，
 // 兼容旧文案里的「轻量PTC-v3」，避免包名改名后这条一致性断言静默失效。
-const listOf = s => (s.match(/(?:精简·(?:PTC|混合)|轻量PTC)[^「」，、/\n]*/g) || [])
-  .map(x => x.trim().replace(/[。，、'"”’\s]+$/, ''));
+const listOf = s => (s.match(/(?:精简·(?:PTC|混合)|轻量PTC|Flash Lean)[^「」，、,/\n]*/g) || [])
+  .map(x => x.trim().replace(/[。，、.,'"”’»\s]+$/, ''));
 const shNames = listOf(sh);
 const psNames = listOf(ps1 || '');
 const uniq = a => [...new Set(a)].sort();

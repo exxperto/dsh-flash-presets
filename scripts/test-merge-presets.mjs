@@ -89,7 +89,7 @@ for (const [tag, input] of [
     && idCount(upgraded.after, "flash-lean-ptc-v3") === 1
     && idCount(upgraded.after, "flash-lean-ptc-v3-balance") === 1
     && !/^\s*name:\s*['"]?dsh-flash-presets\/hybrid/m.test(upgraded.after)
-    && /order: 99/.test(upgraded.after) && /勿选/.test(upgraded.after), upgraded.err);
+    && /order: 99/.test(upgraded.after) && /не выбирать/i.test(upgraded.after), upgraded.err);
   const upgradedRerun = run(upgraded.after, [], "upgrade-balance-rerun");
   check("带 v3/balance 兼容行重装幂等", upgradedRerun.code === 0 && upgradedRerun.after === upgraded.after, upgradedRerun.err);
   const noCompat = run(oldBalanceBlock, ["--no-legacy-v3", "--no-legacy-balance"], "no-legacy-balance");
@@ -145,7 +145,7 @@ const v35Bare = (v35 === null ? "" : v35[1]).replace(/^    /gm, "");
   check("混合数组：YAML 合法", verifyOk(r.verifyCode), "verify=" + r.verifyCode);
   check("混合数组：别人的条目还在", /preset-flash-lean-ptc-v3b/.test(r.after), "");
   check("混合数组：注释还在", /我的备注/.test(r.after), "");
-  check("混合数组：v3.5 是完整卡", /name: "精简·混合 v3\.5（lean-v3\.5）"/.test(r.after), "");
+  check("混合数组：v3.5 是完整卡", /name: "Flash Lean v3\.5 \(lean-v3\.5\)"/.test(r.after), "");
 }
 
 /* ⑤ 全部被改过 → 不写空托管块 */

@@ -83,7 +83,7 @@ function buildCompatBody(id, name, desc, userBasicCfg = null) {
   const before = body;
   body = body.replace(/^(\s*)- id: preset-flash-lean-ptc-v3-5\s*$/m, '$1- id: preset-' + id);
   body = body.replace(/^(\s*)id: flash-lean-ptc-v3-5\s*$/m, '$1id: ' + id);
-  body = body.replace(/^(\s*)name: "精简·混合 v3\.5（lean-v3\.5）"\s*$/m, '$1name: "' + name + '"');
+  body = body.replace(/^(\s*)name: "Flash Lean v3\.5 \(lean-v3\.5\)"\s*$/m, '$1name: "' + name + '"');
   body = body.replace(/^(\s*)order: 27\s*$/m, '$1order: 99');
   body = body.replace(/^(\s*)description: ".*"\s*$/m, '$1description: "' + desc + '"');
   if (body === before || !body.includes(id)) throw new Error('兼容行生成失败：v3.5 源文件的结构变了（' + id + '）');
@@ -92,24 +92,24 @@ function buildCompatBody(id, name, desc, userBasicCfg = null) {
 function buildV3CompatBody(userBasicCfg = null) {
   return buildCompatBody(
     'flash-lean-ptc-v3',
-    '兼容行 · 旧 v3 会话（flash-lean-ptc-v3，勿选）',
-    '兼容行：只为了让脚本安装用户的旧 v3 会话还能打开，规则与 精简·混合 v3.5（纯 PTC 版）相同；新建会话请选「精简·混合 v3.5（lean-v3.5）」。',
+    'Совместимость · старый v3 (flash-lean-ptc-v3, не выбирать)',
+    'Строка совместимости: нужна только чтобы старые сеансы v3 открывались после установки скриптом; правила совпадают с Flash Lean v3.5 (чистый PTC). Для новых сеансов выбирайте «Flash Lean v3.5 (lean-v3.5)».',
     userBasicCfg,
   );
 }
 function buildLiteCompatBody(userBasicCfg = null) {
   return buildCompatBody(
     'flash-lean-ptc-v3-lite',
-    '兼容行 · 旧 lite 会话（flash-lean-ptc-v3-lite，勿选）',
-    '兼容行：只为了让旧 lite 会话还能打开，规则与 精简·混合 v3.5（纯 PTC 版）相同；新建会话请选「精简·混合 v3.5（lean-v3.5）」。',
+    'Совместимость · старый lite (flash-lean-ptc-v3-lite, не выбирать)',
+    'Строка совместимости: нужна только чтобы старые сеансы lite открывались; правила совпадают с Flash Lean v3.5 (чистый PTC). Для новых сеансов выбирайте «Flash Lean v3.5 (lean-v3.5)».',
     userBasicCfg,
   );
 }
 function buildBalanceCompatBody(userBasicCfg = null) {
   return buildCompatBody(
     'flash-lean-ptc-v3-balance',
-    '兼容行 · 旧 balance 会话（flash-lean-ptc-v3-balance，勿选）',
-    '兼容行：只为了让脚本安装用户的旧 balance 会话还能打开，规则与 精简·混合 v3.5（纯 PTC 版）相同；建议换用插件包以获得 v3.5 balance 混合工具与无感别名兼容。',
+    'Совместимость · старый balance (flash-lean-ptc-v3-balance, не выбирать)',
+    'Строка совместимости: нужна только чтобы старые сеансы balance открывались; правила совпадают с Flash Lean v3.5 (чистый PTC). Рекомендуется установить плагин для гибридных инструментов v3.5 balance и прозрачной совместимости старых ID.',
     userBasicCfg,
   );
 }

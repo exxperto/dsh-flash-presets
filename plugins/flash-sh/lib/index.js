@@ -69,15 +69,15 @@ const MAX_TIMEOUT_MS = 86400000;
 // ── Config：schemastery（DSH 自己用的 schema 库）优先，退回手写 Standard Schema ─────────────────
 function buildSchemasteryConfig(Schema) {
   return Schema.object({
-    enabled: Schema.boolean().default(DEFAULTS.enabled).description("总开关；也可用环境变量 DSH_FL_BASH=1 / 0 覆盖（旧名 DSH_FLASH_SH 仍认）"),
-    binPath: Schema.string().description("自定义 flash-sh 可执行文件路径（默认用本包 vendor/win32-x64/flash-sh.exe；空字符串 = 未设置）"),
-    timeoutMs: Schema.natural().min(1).max(MAX_TIMEOUT_MS).default(DEFAULTS.timeoutMs).description("单次调用默认超时（毫秒）"),
-    maxTimeoutMs: Schema.natural().min(1).max(MAX_TIMEOUT_MS).default(DEFAULTS.maxTimeoutMs).description("模型可请求的最大超时（毫秒）"),
-    maxOutputBytes: Schema.natural().min(1).default(DEFAULTS.maxOutputBytes).description("stdout / stderr 各自回传给模型的最大字节数（保留头尾）"),
-    allowNonWindows: Schema.boolean().default(DEFAULTS.allowNonWindows).description("仅供开发验证：允许在非 Windows x64 上注册（需同时给 binPath）"),
-    approval: Schema.union(APPROVAL_MODES).default(DEFAULTS.approval).description("何时请求用户审批：sandboxed=会话不是完全访问时（默认）；read-only=仅会话为只读时；off=从不（风险见 README）"),
-    approvalMemory: Schema.union(MEMORY_MODES).default(DEFAULTS.approvalMemory).description("session=按命令名记忆：同一会话里批准过的命令名与特征（管道/写文件/后台）不再问，纯只读命令免问（危险命令除外）；off=每次都问（只用于沙箱不可用时的退回模式）"),
-    sandbox: Schema.union(SANDBOX_MODES).default(DEFAULTS.sandbox).description("auto=有 DSH 沙箱（ctx.sandbox）时在沙箱里运行，审批对齐 DSH 原生 shell，沙箱不可用时自动退回按命令审批；off=始终按命令审批、不进沙箱。也可用环境变量 DSH_FL_BASH_SANDBOX=0 / 1 覆盖"),
+    enabled: Schema.boolean().default(DEFAULTS.enabled).description("Главный переключатель; также переопределяется переменной окружения DSH_FL_BASH=1 / 0 (старое имя DSH_FLASH_SH тоже поддерживается)"),
+    binPath: Schema.string().description("Путь к исполняемому файлу flash-sh (по умолчанию vendor/win32-x64/flash-sh.exe из пакета; пустая строка = не задан)"),
+    timeoutMs: Schema.natural().min(1).max(MAX_TIMEOUT_MS).default(DEFAULTS.timeoutMs).description("Тайм-аут одного вызова по умолчанию (мс)"),
+    maxTimeoutMs: Schema.natural().min(1).max(MAX_TIMEOUT_MS).default(DEFAULTS.maxTimeoutMs).description("Максимальный тайм-аут, который может запросить модель (мс)"),
+    maxOutputBytes: Schema.natural().min(1).default(DEFAULTS.maxOutputBytes).description("Максимальный размер stdout / stderr, возвращаемый модели (с сохранением начала и конца)"),
+    allowNonWindows: Schema.boolean().default(DEFAULTS.allowNonWindows).description("Только для разработки: разрешить регистрацию не на Windows x64 (одновременно задайте binPath)"),
+    approval: Schema.union(APPROVAL_MODES).default(DEFAULTS.approval).description("Когда запрашивать подтверждение: sandboxed = если сеанс не с полным доступом (по умолчанию); read-only = только для сеанса только для чтения; off = никогда (риски см. в README)"),
+    approvalMemory: Schema.union(MEMORY_MODES).default(DEFAULTS.approvalMemory).description("session = запоминать по имени команды: одобренные в этом сеансе имена и признаки команд (конвейеры/запись файлов/фон) больше не спрашиваются, чисто читающие команды выполняются без вопроса (кроме опасных); off = спрашивать каждый раз (только резервный режим при недоступной песочнице)"),
+    sandbox: Schema.union(SANDBOX_MODES).default(DEFAULTS.sandbox).description("auto = при наличии песочницы DSH (ctx.sandbox) запускать в ней, согласование как у встроенной оболочки DSH; если песочница недоступна — автоматический откат к подтверждению по команде; off = всегда подтверждать по команде, не входить в песочницу. Также переопределяется DSH_FL_BASH_SANDBOX=0 / 1"),
   });
 }
 
